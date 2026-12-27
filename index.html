@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajay Felix, Data Engineer in Chennai</title>
+<meta name="description" content="Ajay Felix is a data engineer in Chennai, India, working on ETL and data migration for banks with SQL and Python. See his projects, experience and skills.">
+<link rel="canonical" href="https://ajayfelix.dev/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Ajay Felix, Data Engineer">
+<meta property="og:description" content="ETL and data migration for banks, with SQL and Python.">
+<meta property="og:url" content="https://ajayfelix.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M0 0h32v8H0zM0 16h32v8H0z' fill='%23a9d3b2'/%3E%3Cpath d='M8 17l6 6 11-14' fill='none' stroke='%23123b2e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/latin-600.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://ajayfelix.dev/","mainEntity":{"@type":"Person","name":"Ajay Felix","alternateName":["ajayfelix","AjayFelix"],"jobTitle":"Data Engineer","url":"https://ajayfelix.dev/","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"knowsAbout":["ETL","Data migration","SQL","Python","Data reconciliation"],"sameAs":["https://github.com/AjayFelix","https://www.linkedin.com/in/ajayfelix"]}}
+</script>
+<style>
+:root{--ink:#1c2b26;--bottle:#123b2e;--band:#dff0e2;--rule:#a9d3b2;--red:#b3261e;--blue:#1f4fa3;--soft:#4d5f58;
+--sans:"Archivo Variable",Archivo,"Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 var(--sans)}
+a{color:var(--blue);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(68rem,100% - 2.5rem);margin-inline:auto}
+header{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;align-items:baseline;padding-block:1.5rem}
+header strong{font-stretch:115%;font-weight:700;color:var(--bottle)}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+nav a{color:var(--ink);padding-block:.4rem}
+h1,h2,h3{color:var(--bottle);text-wrap:balance;margin:0}
+h1{font-size:clamp(2.3rem,6.2vw,4.6rem);line-height:1.02;font-weight:750;font-stretch:88%;letter-spacing:-.02em;max-width:17ch;padding-top:clamp(1.5rem,5vw,4rem)}
+.intro{font-size:1.2rem;line-height:1.5;max-width:58ch;margin:1.5rem 0 2.5rem}
+h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.1;font-weight:700;font-stretch:88%}
+h3{font-size:1.35rem;line-height:1.25;font-weight:700}
+p{margin:.6rem 0;max-width:66ch}
+
+/* green-bar printout */
+.sheet{position:relative;border:1px solid var(--rule);background:#fff;padding:0 2.4rem}
+.sheet::before,.sheet::after{content:"";position:absolute;top:0;bottom:0;width:2rem;
+ background:radial-gradient(circle at 50% 50%,#fff 0 .32rem,var(--rule) .33rem .39rem,transparent .4rem) 0 0/2rem 1.6rem}
+.sheet::before{left:0;border-right:1px dashed var(--rule)}
+.sheet::after{right:0;border-left:1px dashed var(--rule)}
+.sheet-head{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;padding:1.1rem .9rem}
+.sheet-head p{margin:.2rem 0 0;color:var(--soft);font-size:.95rem}
+button{font:600 1rem/1 var(--sans);color:#fff;background:var(--bottle);border:0;border-radius:3px;padding:.95rem 1.25rem;min-height:2.75rem;cursor:pointer}
+button:hover{background:#0b2a20}
+button:disabled{background:#5d7a6e;cursor:default}
+table{border-collapse:collapse;width:100%;font:400 .875rem/1.45 var(--mono);font-variant-numeric:tabular-nums}
+th{font:600 .9rem/1.3 var(--sans);text-align:left;color:var(--bottle);border-block:1px solid var(--rule);background:#fff}
+th,td{padding:.55rem .9rem}
+.num{text-align:right}
+tbody tr:nth-child(odd){background:var(--band)}
+#recon td:first-child{white-space:pre}
+#recon .result{font-family:var(--sans);font-size:.95rem;width:15rem}
+#recon tr.bad td{color:var(--red);font-weight:600}
+#recon tr.bad td:first-child,#recon tr.bad td:nth-child(2){font-weight:400;color:var(--ink)}
+.status{padding:1rem .9rem 1.2rem;border-top:1px solid var(--rule);min-height:6.4rem}
+.status p{margin:0;max-width:74ch}
+.status b{color:var(--bottle)}
+
+section{padding-top:clamp(4rem,9vw,7rem)}
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem 3rem;padding-top:2rem;align-items:start}
+.project+.project{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:2.5rem}
+.project.solo{grid-template-columns:minmax(0,1fr)}
+.tools{color:var(--soft);font-size:.98rem}
+.win{font-weight:600;color:var(--bottle)}
+caption{caption-side:bottom;text-align:left;font:400 .92rem/1.45 var(--sans);color:var(--soft);padding:.7rem .9rem 0}
+.job,.skills>div{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:.3rem 2.5rem;padding-block:1.5rem;border-bottom:1px solid var(--rule)}
+.jobs,.skills{margin:1.2rem 0 0}
+.when,.skills dt{color:var(--soft)}
+.skills dt{font-weight:600;color:var(--bottle)}
+.skills dd{margin:0}
+.skills>div{padding-block:.85rem}
+ul{padding-left:1.1rem;margin:.6rem 0;max-width:66ch}
+li{margin:.35rem 0}
+li::marker{color:var(--bottle)}
+.contact{padding-bottom:5rem}
+.contact p{font-size:1.2rem}
+@media (max-width:46rem){
+ .sheet{padding:0 1.35rem}.sheet::before,.sheet::after{width:1.2rem;background-size:1.2rem 1.6rem}
+ .project,.job,.skills>div{grid-template-columns:minmax(0,1fr)}
+ .sheet-head,.status{padding-inline:.5rem}
+ #recon thead{display:none}
+ #recon tr{display:grid;grid-template-columns:auto 1fr;padding:.5rem}
+ #recon td{padding:.1rem 0}
+ #recon td:first-child{grid-column:1/-1;font-size:min(.8rem,3vw)}
+ #recon .num{text-align:left;padding-left:1rem}
+ #recon .result{grid-column:1/-1;width:auto}
+ .bench{font-size:.8rem}.bench th,.bench td{padding-inline:.45rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,button{display:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <strong>Ajay Felix</strong>
+ <nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+<main class="wrap">
+ <h1>Ajay Felix moves banking data and proves it arrived right.</h1>
+ <p class="intro">I’m a data engineer in Chennai, India. I started out testing ETL pipelines and now build them, mostly for card and rewards data moving off old core systems.</p>
+
+ <div class="sheet">
+  <div class="sheet-head">
+   <div><h3>Try a small migration</h3><p>Eight made-up card records, from a fixed-length file to a database table.</p></div>
+   <button id="go" type="button">Run the migration</button>
+  </div>
+  <table id="recon">
+   <thead><tr><th scope="col">Source record</th><th scope="col">Expiry</th><th scope="col" class="num">Credit limit</th><th scope="col">Check</th></tr></thead>
+   <tbody></tbody>
+  </table>
+  <div class="status" role="status" aria-live="polite"><p id="msg">Each source line packs a card reference, name, currency, expiry and limit into 36 characters. Run it to see what lands in the target.</p></div>
+ </div>
+
+ <section id="projects">
+  <h2>Projects</h2>
+  <article class="project">
+   <div>
+    <h3><a href="https://github.com/AjayFelix/Pipeshift">Pipeshift</a></h3>
+    <p>Moves a public dataset of university course activity from PostgreSQL into a star schema in MotherDuck, a cloud analytics database. A dashboard runs each stage and compares the two engines on the same query.</p>
+    <p>Tests check that every stage keeps its row counts, so no rows are lost in the joins.</p>
+    <p class="tools">Python, PostgreSQL, DuckDB, MotherDuck, Parquet, Streamlit</p>
+   </div>
+   <table class="bench">
+    <caption>Median query time over three runs. PostgreSQL wins on small data, and MotherDuck wins at full size.</caption>
+    <thead><tr><th scope="col" class="num">Rows</th><th scope="col" class="num">PostgreSQL</th><th scope="col" class="num">MotherDuck</th></tr></thead>
+    <tbody>
+     <tr><td class="num">100,000</td><td class="num win">0.027 s</td><td class="num">0.218 s</td></tr>
+     <tr><td class="num">1,000,000</td><td class="num win">0.181 s</td><td class="num">0.452 s</td></tr>
+     <tr><td class="num">10,655,280</td><td class="num">2.068 s</td><td class="num win">1.268 s</td></tr>
+    </tbody>
+   </table>
+  </article>
+  <article class="project solo">
+   <div>
+    <h3><a href="https://github.com/AjayFelix/DataBridge">DataBridge</a></h3>
+    <p>Takes a banking-style PostgreSQL database of six normalised tables and rebuilds it as a DuckDB star schema for reporting. It can load only what changed since the last run, and it removes duplicates by primary key so a rerun is safe.</p>
+    <p class="tools">Python, pandas, PostgreSQL, DuckDB, Parquet, Streamlit</p>
+   </div>
+  </article>
+ </section>
+
+ <section id="experience">
+  <h2>Experience</h2>
+  <div class="jobs">
+   <article class="job"><div class="when">Sep 2024 to present</div><div>
+    <h3>Tristha Global, Chennai</h3>
+    <p>Joined as an ETL tester and moved into ETL development on banking projects.</p>
+    <ul>
+     <li>Built a Python tool that migrates card data from IBM AS/400 (DB2) to HPS PowerCARD, staging it in Parquet and capturing every rejected record.</li>
+     <li>Performance-tested it at about 1 million rows per main table across 11 source tables.</li>
+     <li>Reconciled general ledger and trial balance data between source and target on Oracle.</li>
+     <li>Led and mentored a three-person testing team.</li>
+    </ul></div></article>
+   <article class="job"><div class="when">Jan 2023 to Aug 2024</div><div>
+    <h3>Imarticus Learning</h3>
+    <p>Took a career break to complete a full stack development programme in Python, Java and JDBC.</p></div></article>
+   <article class="job"><div class="when">Oct 2019 to Dec 2022</div><div>
+    <h3>Tata Consultancy Services</h3>
+    <p>Tested investment banking data integration, writing complex SQL to compare source, staging and target data on Oracle and Informatica IICS.</p></div></article>
+  </div>
+ </section>
+
+ <section id="skills">
+  <h2>Skills and education</h2>
+  <dl class="skills">
+   <div><dt>Languages</dt><dd>SQL, Python, Java</dd></div>
+   <div><dt>ETL and migration</dt><dd>Informatica IICS, Parquet, JDBC, DuckDB, Streamlit</dd></div>
+   <div><dt>Databases</dt><dd>Oracle, SQL Server, DB2 on IBM AS/400, SQLite</dd></div>
+   <div><dt>Big data</dt><dd>Working knowledge of Hadoop and Spark</dd></div>
+   <div><dt>Learning now</dt><dd>Databricks, PySpark, Snowflake, Apache Airflow, Apache Iceberg</dd></div>
+   <div><dt>Certifications</dt><dd>Databricks Fundamentals Accreditation; ISTQB Certified Tester, Foundation Level v4.0</dd></div>
+   <div><dt>Education</dt><dd>MCA, SRM Institute of Science and Technology (final result due 2027)<br>BSc Mathematics, Loyola College, Chennai</dd></div>
+  </dl>
+ </section>
+
+ <section id="contact" class="contact">
+  <h2>Contact</h2>
+  <p>Message me on <a href="https://www.linkedin.com/in/ajayfelix">LinkedIn</a>, or look through my code on <a href="https://github.com/AjayFelix">GitHub</a>.</p>
+ </section>
+</main>
+<script>
+// Synthetic records: ref(6) name(12) currency(3) expiry YYYYMM(6) limit in minor units(9)
+const rows=[["C00101","ANITA RAO","INR","202811",25000000],["C00102","JOHN MILLER","USD","202706",500000],["C00103","KENJI ITO","JPY","202903",300000],["C00104","MARIE DUBOIS","EUR","202809",420000],["C00105","RAVI KUMAR","INR","202813",15000000],["C00106","SARA LOPEZ","USD","202712",750000],["C00107","OMAR HADDAD","EUR","203001",310000],["C00108","PRIYA NAIR","INR","202808",9000000]];
+const $=s=>document.querySelector(s),body=$("#recon tbody"),btn=$("#go"),msg=$("#msg");
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let fixed=false;
+for(const[r,n,c,e,l]of rows){const tr=body.insertRow();
+ tr.insertCell().textContent=r+n.padEnd(12)+c+e+String(l).padStart(9,"0");
+ tr.insertCell();tr.insertCell().className="num";tr.insertCell().className="result"}
+const wait=ms=>new Promise(d=>setTimeout(d,still?0:ms));
+async function run(){
+ btn.disabled=true;btn.textContent="Running…";
+ for(const tr of body.rows){tr.className="";[1,2,3].forEach(i=>tr.cells[i].textContent="")}
+ for(let i=0;i<rows.length;i++){
+  await wait(170);
+  const[,,c,e,l]=rows[i],tr=body.rows[i],[,ex,li,re]=tr.cells,m=+e.slice(4);
+  if(m<1||m>12){re.textContent="Rejected: month "+m;tr.className="bad";continue}
+  const places=c==="JPY"&&fixed?0:2,bad=c==="JPY"&&!fixed;
+  ex.textContent=e.slice(0,4)+"-"+e.slice(4);
+  li.textContent=c+" "+(l/10**places).toLocaleString("en-US",{minimumFractionDigits:places});
+  re.textContent=bad?"Mismatch: limit is wrong":"Matches source";if(bad)tr.className="bad"}
+ btn.disabled=false;
+ if(!fixed){btn.textContent="Fix the mapping and rerun";
+  msg.innerHTML="<b>8 read, 7 loaded, 1 rejected, 1 mismatch.</b> The row counts add up, but the yen limit is 100 times too small. Yen has no decimal places, and the mapping assumed two. A count check alone would have missed it.";fixed=true}
+ else{btn.textContent="Start again";
+  msg.innerHTML="<b>8 read, 7 loaded, 1 rejected, 0 mismatches.</b> The yen limit is now right. The record with month 13 stays in the reject file, because guessing a customer’s expiry date is worse than asking the source team.";fixed=false}}
+btn.addEventListener("click",run);
+</script>
+</body>
+</html>
