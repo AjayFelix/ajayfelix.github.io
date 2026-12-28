@@ -146,10 +146,6 @@ section.block{padding-top:clamp(6rem,14vw,10rem)}
 .demo .wait .out,.demo .wait .got{opacity:.15}
 .project .verdict{max-width:60ch;min-height:4.8em;font-weight:540}
 .project .fine{font-size:.92rem;color:var(--ink2);max-width:60ch;margin-top:.3rem}
-.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:1rem clamp(1.5rem,5vw,3.6rem);margin:1.4rem 0 1.3rem}
-.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-.nums dd{margin:0;font-size:clamp(1.35rem,2.4vw,1.6rem);line-height:1.05;font-weight:650;letter-spacing:-.04em;white-space:nowrap}
-.nums dt{color:var(--ink2);font-size:.9rem;line-height:1.35;margin-top:.2rem;max-width:20ch}
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-bottom:clamp(1.8rem,4vw,3rem)}
 .stamp{padding:.36rem .95rem;border-radius:999px;border:1px dashed color-mix(in srgb,var(--source) 60%,transparent);font-size:.95rem;color:var(--ink2)}
 footer .aim{margin-top:.9rem;font-size:1.15rem;line-height:1.45;color:var(--ink2);max-width:36ch}
@@ -217,7 +213,7 @@ footer .links{margin:0;padding:0}
  .bar nav{display:none;position:absolute;top:calc(100% + .5rem);left:0;right:0;flex-direction:column;gap:0;padding:.6rem 1.4rem;border-radius:24px;background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow)}
  .bar nav.open{display:flex}.bar nav a{font-size:1.1rem;padding:.75rem 0;color:var(--ink)}
  .links .btn{padding:0 1.15rem}
- .demo th,.demo td{font-size:.94rem;padding-right:.5rem}.nums{gap:1rem 1.4rem}.nums dd{font-size:1.3rem}.nums dt{font-size:.85rem}
+ .demo th,.demo td{font-size:.94rem;padding-right:.5rem}
 }
 @media (max-width:26rem){.links .btn{padding:0 .95rem;font-size:.95rem}}
 @media (max-width:22rem){.front .tag{font-size:.98rem;padding-top:.5rem}.front .role{font-size:1rem}.front h1{font-size:2.1rem}.tilt{min-height:25rem}.stage{gap:1rem;padding-inline:1rem}}
@@ -321,8 +317,7 @@ footer .links{margin:0;padding:0}
   <ol class="time">
    <li class="glass panel"><h3>Tristha Global</h3><p class="when">September 2024 to present, Chennai</p>
     <p>Joined as an ETL tester and moved into ETL development on banking projects.</p>
-    <dl class="nums"><div><dt>rows per main table in performance tests</dt><dd>~1 million</dd></div><div><dt>source tables covered</dt><dd>11</dd></div><div><dt>testers led and mentored</dt><dd>3</dd></div></dl>
-    <ul><li>Built a Python tool that migrates card data from IBM AS/400 (DB2) to HPS PowerCARD, staging it in Parquet and capturing every rejected record.</li><li>Reconciled general ledger and trial balance data between source and target on Oracle.</li></ul></li>
+    <ul><li>Built a Python tool that migrates card data from IBM AS/400 (DB2) to HPS PowerCARD, staging it in Parquet and capturing every rejected record.</li><li>Reconciled general ledger and trial balance data between source and target on Oracle.</li><li>Led and mentored three testers.</li></ul></li>
    <li class="glass panel"><h3>Imarticus Learning</h3><p class="when">January 2023 to August 2024</p><p>Took a career break to complete a full stack development programme in Python, Java and JDBC.</p></li>
    <li class="glass panel"><h3>Tata Consultancy Services</h3><p class="when">October 2019 to December 2022</p><p>Tested investment banking data integration, writing complex SQL to compare source, staging and target data on Oracle and Informatica IICS.</p></li>
   </ol>
