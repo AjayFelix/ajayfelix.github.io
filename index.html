@@ -222,7 +222,9 @@ footer .links{margin:0;padding:0}
 @media (max-width:26rem){.nums{grid-template-columns:auto auto}.links .btn{padding:0 .95rem;font-size:.95rem}}
 @media (max-width:22rem){.front .tag{font-size:.98rem;padding-top:.5rem}.front .role{font-size:1rem}.front h1{font-size:2.1rem}.tilt{min-height:25rem}.stage{gap:1rem;padding-inline:1rem}}
 @media (min-width:40.01rem) and (max-height:46rem){.lead span,.lead br{display:none}.stage{gap:1.6rem;padding-top:5rem}.tilt{height:min(28rem,66vh)}}
-/* short screens (a phone on its side) and reduced motion: both sides shown, no flip */
+/* reduced motion: one card that swaps sides, with no spin and no long scroll */
+@media (prefers-reduced-motion:reduce){.hero{height:auto}.stage{position:static;perspective:none}.tilt,.card{transform:none!important}.back{transform:none}#scene{opacity:.3}}
+/* short screens (a phone on its side): both sides shown, no flip */
 .flat #scene{opacity:.3}.flat .hero{height:auto}.flat .stage{position:static;height:auto;min-height:0;perspective:none;padding-top:6.5rem}
 .flat .tilt{height:auto;min-height:0;transform:none!important}
 .flat .card{position:static;display:grid;gap:1.2rem;transform:none!important}
@@ -356,7 +358,7 @@ footer .links{margin:0;padding:0}
 <script>
 const $=s=>document.querySelector(s),root=document.documentElement,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t);
-const flatQ=matchMedia("(prefers-reduced-motion:reduce),(max-height:33rem)"),setFlat=()=>root.classList.toggle("flat",flatQ.matches);setFlat();flatQ.addEventListener("change",setFlat);
+const flatQ=matchMedia("(max-height:33rem)"),setFlat=()=>root.classList.toggle("flat",flatQ.matches);setFlat();flatQ.addEventListener("change",setFlat);
 const view={p:0,mx:0,my:0,scene:null};
 // theme: follow the system until the visitor chooses
 const tog=$(".toggle");
@@ -379,6 +381,9 @@ let angle=0,speed=0,held=null,tx=0,ty=0,raf=0,last=0,clock=0;
 const span=()=>hero.offsetHeight-innerHeight;
 // scrolling sets where the card should rest; a click holds it on one side until scrolling reaches that side too
 function goal(p){const g=ease(clamp((p-.12)/.62))*180;if(held!==null&&Math.abs(g-held)<1)held=null;return held??g}
+function face(b){
+ front.style.visibility=b?"hidden":"visible";back.style.visibility=b?"visible":"hidden";
+ const label=b?"Turn it back":"Turn the card over";if(turn.textContent!==label)turn.textContent=label}
 function frame(now){
  const dt=last?Math.min(.25,(now-last)/1000):.016,n=Math.max(1,Math.ceil(dt/.005));last=now;clock+=dt; // small steps, so slow phones flip at the same speed
  const flat=flatQ.matches,p=flat?0:clamp(scrollY/Math.max(1,span())),g=flat?0:goal(p);
@@ -387,21 +392,21 @@ function frame(now){
  const a=angle*Math.PI/180,turnUp=Math.abs(Math.sin(a)),b=Math.cos(a)<0;
  card.style.transform=`translateZ(${(turnUp*70).toFixed(1)}px) rotateX(${(turnUp*5).toFixed(2)}deg) rotateY(${angle.toFixed(2)}deg)`;
  tilt.style.transform=`rotateX(${(-ty*5).toFixed(2)}deg) rotateY(${(tx*7).toFixed(2)}deg) translateY(${(Math.sin(clock/1.7)*5).toFixed(2)}px)`;
- front.style.visibility=b?"hidden":"visible";back.style.visibility=b?"visible":"hidden";
- const label=b?"Turn it back":"Turn the card over";if(turn.textContent!==label)turn.textContent=label;
+ face(b);
  floor.style.transform=`scaleX(${(.35+.65*Math.abs(Math.cos(a))).toFixed(3)})`;
  for(const f of[front,back]){f.style.setProperty("--lx",(40+tx*45*(b?-1:1)-angle*.12)+"%");f.style.setProperty("--ly",(5+ty*40)+"%")}
  view.scene?.draw();
  const inHero=scrollY<hero.offsetHeight;canvas.style.opacity=inHero&&p<1?1:.14;
  raf=inHero&&!document.hidden?requestAnimationFrame(frame):0}
+let flip=()=>face(back.style.visibility!=="visible");
 if(!still){
  let slow=0;
  const wake=()=>{if(document.hidden)return;if(scrollY<hero.offsetHeight){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
   else if(!slow&&!raf)slow=requestAnimationFrame(()=>{slow=0;view.scene?.draw()})};
  addEventListener("scroll",wake,{passive:true});document.addEventListener("visibilitychange",wake);
  if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{view.mx=e.clientX/innerWidth*2-1;view.my=e.clientY/innerHeight*2-1},{passive:true});
- const flip=()=>{held=(held??(angle>90?180:0))>90?0:180;wake()};
- turn.onclick=flip;card.onclick=e=>{if(!flatQ.matches&&!e.target.closest("a")&&!String(getSelection()))flip()};wake()}
+ flip=()=>{held=(held??(angle>90?180:0))>90?0:180;wake()};wake()}
+turn.onclick=flip;card.onclick=e=>{if(!flatQ.matches&&!e.target.closest("a")&&!String(getSelection()))flip()};
 // the checks: figures from the sample run in the Pipeshift README
 const box=$("#demo"),tryIt=$("#try"),verdict=$(".verdict"),checks=[
  ["Rows of activity","200,000",{1:"199,588"}],["Total clicks","3,102,336",{1:"Lower"}],["Clicks per course","6 courses",{1:"Differ"}],["Total of scores","Same",{}],["Blank scores","376",{2:"0"}]],
