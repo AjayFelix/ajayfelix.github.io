@@ -34,8 +34,8 @@ document.documentElement.classList.add("js")})()
  --glow-a:rgba(240,170,80,.26);--glow-b:rgba(40,180,160,.26);
  --font:-apple-system,BlinkMacSystemFont,"Inter Variable",Inter,"Segoe UI",sans-serif}
 [data-theme=dark]{
- --bg:#070a10;--ink:#f3f6fa;--ink2:#a3aebd;--source:#f2b05e;--ok:#5fd9c4;
- --glass:rgba(30,38,52,.5);--glass-card:rgba(38,48,66,.4);--edge:rgba(255,255,255,.2);--line:rgba(255,255,255,.1);
+ --bg:#070a10;--ink:#f3f6fa;--ink2:#b7c2d0;--source:#f2b05e;--ok:#5fd9c4;
+ --glass:rgba(28,36,50,.44);--glass-card:rgba(36,46,64,.34);--edge:rgba(255,255,255,.17);--line:rgba(255,255,255,.1);
  --shadow:0 1px 1px rgba(0,0,0,.4),0 30px 70px -20px rgba(0,0,0,.75);
  --glow-a:rgba(214,130,40,.2);--glow-b:rgba(30,160,142,.22)}
 *{box-sizing:border-box}
@@ -52,18 +52,26 @@ h3{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;font-weight:640;letter-sp
 .skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--bg);padding:.5rem 1rem}
 
 .backdrop{position:fixed;inset:0;z-index:-1;background:radial-gradient(50rem 40rem at 12% 45%,var(--glow-a),transparent 70%),radial-gradient(54rem 44rem at 88% 50%,var(--glow-b),transparent 70%)}
+.backdrop::after{content:"";position:absolute;inset:0;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+[data-theme=dark] .backdrop::after{opacity:.075}
 #scene{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
 
-.glass{background:var(--glass);border:1px solid var(--edge);border-radius:28px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:28px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(34px) saturate(1.6);backdrop-filter:blur(34px) saturate(1.6)}
 
 .bar{position:fixed;z-index:10;top:1rem;left:50%;transform:translateX(-50%);width:min(66rem,100% - 2rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.4rem .4rem .4rem 1.3rem;border-radius:999px}
 .bar>a{font-weight:650;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .bar nav{display:flex;gap:1.5rem;margin-left:auto}
 .bar nav a{font-size:.95rem;color:var(--ink2);text-decoration:none;padding:.5rem 0}
-.bar nav a:hover{color:var(--ink)}
+.bar nav a{background:linear-gradient(var(--ok),var(--ok)) 0 calc(100% - .35rem)/0 2px no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.2,1),color .2s}
+.bar nav a:hover,.bar nav a:focus-visible{color:var(--ink);background-size:100% 2px}
 .toggle{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:var(--line);color:var(--ink);cursor:pointer}
+.toggle{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.toggle:active{transform:scale(.88)}
 .toggle svg{width:1.2rem;transition:transform .6s cubic-bezier(.3,.8,.3,1)}
 [data-theme=dark] .toggle svg{transform:rotate(180deg)}
+
+/* the new theme spreads out from the button */
+.swap *{transition:none!important}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 
 /* hero: the page holds still while the card turns */
 .hero{height:230vh;height:230svh}
@@ -71,11 +79,12 @@ h3{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;font-weight:640;letter-sp
 .tilt,.card{transform-style:preserve-3d}
 .tilt{position:relative;width:min(48rem,100%);height:min(28rem,58vh);min-height:19.5rem}
 .card{position:absolute;inset:0;will-change:transform}
-.face{position:absolute;inset:0;overflow:hidden;border-radius:32px;border:1px solid var(--edge);background:linear-gradient(140deg,rgba(255,255,255,.22),transparent 45%),var(--glass-card);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 1px 0 var(--edge),inset 0 -1px 0 var(--line);padding:clamp(1.3rem,min(4vw,4.4vh),2.5rem);display:flex;flex-direction:column}
+.face{position:absolute;inset:0;overflow:hidden;border-radius:32px;border:1px solid var(--edge);background:linear-gradient(140deg,rgba(255,255,255,.22),transparent 45%),var(--glass-card);-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:inset 0 1px 0 var(--edge),inset 0 -1px 0 var(--line);padding:clamp(1.3rem,min(4vw,4.4vh),2.5rem);display:flex;flex-direction:column}
 [data-theme=dark] .face{background:linear-gradient(140deg,rgba(255,255,255,.09),transparent 45%),var(--glass-card)}
 .front{transform:translateZ(5px)}
 .back{transform:rotateY(180deg) translateZ(5px)}
 .js .back{visibility:hidden}
+.rim,.floor{pointer-events:none}
 .rim{position:absolute;inset:0;border-radius:32px;border:1px solid var(--edge);opacity:.55}
 .face::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(24rem 18rem at var(--lx,28%) var(--ly,0%),rgba(255,255,255,.34),transparent 70%)}
 [data-theme=dark] .face::after{opacity:.35}
@@ -95,7 +104,11 @@ h3{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;font-weight:640;letter-sp
 .links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:auto;padding-top:1.2rem}
 .btn{display:inline-flex;align-items:center;min-height:2.9rem;padding:0 1.35rem;border-radius:999px;font:600 1rem var(--font);text-decoration:none;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
 .btn.quiet{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
-.btn:hover{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.btn{cursor:pointer;transition:transform .25s cubic-bezier(.3,1.4,.5,1),background-color .25s,border-color .25s,color .25s}
+.btn.clear{background:color-mix(in srgb,var(--bg) 38%,transparent);color:var(--ink);border-color:var(--edge);box-shadow:inset 0 1px 0 var(--edge),0 8px 22px -12px rgba(10,20,40,.45)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{background:var(--ok);border-color:var(--ok);color:var(--bg);transform:scale(1.03)}.btn.clear:hover{background:color-mix(in srgb,var(--bg) 78%,transparent);color:var(--ink);border-color:var(--ok)}}
+html:not(.flat) .card{cursor:pointer}
 .floor{position:absolute;left:8%;right:8%;bottom:-2.6rem;height:2.6rem;border-radius:50%;background:rgba(16,28,48,.34);filter:blur(24px)}
 [data-theme=dark] .floor{background:#000}
 .lead{position:relative;z-index:1;text-align:center;color:var(--ink2);max-width:46ch}
@@ -113,6 +126,33 @@ section.block{padding-top:clamp(6rem,14vw,10rem)}
 .project p{margin-top:.9rem;max-width:46ch}
 .project .tools{color:var(--ink2);font-size:.97rem}
 .project .btn{margin-top:1.5rem}
+.project .insight{font-weight:560}.project .insight b{color:var(--ok);font-weight:640}
+.acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}.project .acts .btn{margin:0}
+@media (hover:hover){.project{transition:transform .45s cubic-bezier(.2,.8,.2,1),background-color .45s,border-color .45s}.project:hover{transform:translateY(-5px)}
+ .pills li{transition:box-shadow .3s,border-color .3s}.pills li:hover{border-color:var(--ok);box-shadow:0 0 22px -4px color-mix(in srgb,var(--ok) 60%,transparent)}.learn .pills li:hover{border-color:var(--source);box-shadow:0 0 22px -4px color-mix(in srgb,var(--source) 60%,transparent)}}
+.demo{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:1.5rem 3rem;padding-top:2.2rem;border-top:1px solid var(--line)}
+.demo[hidden]{display:none}
+.demo h4{margin:0;font-size:1.25rem;letter-spacing:-.018em;line-height:1.25}
+.demo fieldset{border:0;margin:1.1rem 0 0;padding:0;display:grid;gap:.5rem}
+.demo legend{padding:0;margin-bottom:.6rem;color:var(--ink2)}
+.demo label{display:flex;align-items:center;gap:.7rem;min-height:2.9rem;padding:.4rem 1rem;border-radius:16px;border:1px solid var(--line);cursor:pointer;font-weight:540;line-height:1.3}
+.demo label:has(:checked){border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.demo input{accent-color:var(--ok);width:1.1rem;height:1.1rem;margin:0;flex:none}
+.demo table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.demo th,.demo td{text-align:left;padding:.62rem .8rem .62rem 0;border-bottom:1px solid var(--line);font-weight:400;line-height:1.35}
+.demo thead th{color:var(--ink2);font-size:.92rem;padding-top:0}.demo tbody th{font-weight:560}
+.demo td:last-child,.demo th:last-child{padding-right:0;text-align:right;white-space:nowrap}
+.demo .out{font-weight:620;color:var(--ok);transition:opacity .2s}.demo .bad .out,.demo .bad .got{color:var(--source);font-weight:620}
+.demo .wait .out,.demo .wait .got{opacity:.15}
+.project .verdict{max-width:60ch;min-height:4.8em;font-weight:540}
+.project .fine{font-size:.92rem;color:var(--ink2);max-width:60ch;margin-top:.3rem}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:1rem clamp(1.5rem,5vw,3.6rem);margin:1.4rem 0 1.3rem}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.nums dd{margin:0;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.05;font-weight:650;letter-spacing:-.04em;white-space:nowrap}
+.nums dt{color:var(--ink2);line-height:1.35;margin-top:.35rem;max-width:20ch}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.4rem;margin-bottom:clamp(1.8rem,4vw,3rem)}
+.stamp{padding:.36rem .95rem;border-radius:999px;border:1px dashed color-mix(in srgb,var(--source) 60%,transparent);font-size:.95rem;color:var(--ink2)}
+footer .aim{margin-top:.9rem;font-size:1.15rem;line-height:1.45;color:var(--ink2);max-width:36ch}
 .seg{display:flex;border-radius:999px;background:var(--line);padding:4px;margin:0 0 1.8rem;border:0}
 .seg legend{padding:0;margin-bottom:.8rem;font-weight:600}
 .seg label{flex:1;position:relative;cursor:pointer;text-align:center}
@@ -125,6 +165,7 @@ section.block{padding-top:clamp(6rem,14vw,10rem)}
 .eng div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
 .eng b{font-weight:600}
 .track{display:block!important;height:12px;border-radius:9px;background:var(--line);margin-top:.45rem;overflow:hidden}
+.js .bench:not(.seen) .track i{width:0!important}
 .track i{display:block;height:100%;border-radius:9px;background:var(--ink2);opacity:.55;transition:width .7s cubic-bezier(.2,.8,.2,1),background-color .3s}
 .eng.win .track i{background:var(--ok);opacity:1}
 .eng.win b::after{content:" (faster)";color:var(--ok)}
@@ -158,7 +199,7 @@ footer{padding:clamp(6rem,14vw,10rem) 0 2rem}
 footer .panel{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
 footer .links{margin:0;padding:0}
 @media (max-width:52rem){
- .story,.project,.project+.project,.more,.now{grid-template-columns:minmax(0,1fr)}
+ .story,.project,.project+.project,.more,.now,.demo{grid-template-columns:minmax(0,1fr)}
  .project+.project .art{order:2}
  .skills>div{grid-template-columns:1fr}.skills h3{padding:0}
  .time{padding-left:1.6rem}.time li.panel::before{left:calc(-1.6rem - 1px)}
@@ -176,11 +217,13 @@ footer .links{margin:0;padding:0}
  .bar nav{display:none;position:absolute;top:calc(100% + .5rem);left:0;right:0;flex-direction:column;gap:0;padding:.6rem 1.4rem;border-radius:24px;background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow)}
  .bar nav.open{display:flex}.bar nav a{font-size:1.1rem;padding:.75rem 0;color:var(--ink)}
  .links .btn{padding:0 1.15rem}
+ .demo th,.demo td{font-size:.94rem;padding-right:.5rem}.nums{gap:1rem 1.4rem}.nums dd{font-size:1.65rem}.nums dt{font-size:.92rem}
 }
+@media (max-width:26rem){.nums{grid-template-columns:auto auto}.links .btn{padding:0 .95rem;font-size:.95rem}}
 @media (max-width:22rem){.front .tag{font-size:.98rem;padding-top:.5rem}.front .role{font-size:1rem}.front h1{font-size:2.1rem}.tilt{min-height:25rem}.stage{gap:1rem;padding-inline:1rem}}
 @media (min-width:40.01rem) and (max-height:46rem){.lead span,.lead br{display:none}.stage{gap:1.6rem;padding-top:5rem}.tilt{height:min(28rem,66vh)}}
 /* short screens (a phone on its side) and reduced motion: both sides shown, no flip */
-.flat .hero{height:auto}.flat .stage{position:static;height:auto;min-height:0;perspective:none;padding-top:6.5rem}
+.flat #scene{opacity:.3}.flat .hero{height:auto}.flat .stage{position:static;height:auto;min-height:0;perspective:none;padding-top:6.5rem}
 .flat .tilt{height:auto;min-height:0;transform:none!important}
 .flat .card{position:static;display:grid;gap:1.2rem;transform:none!important}
 .flat .face{position:relative;transform:none;visibility:visible!important;min-height:19rem}
@@ -205,14 +248,14 @@ footer .links{margin:0;padding:0}
    <div class="face front">
     <div class="who"><div><h1>Ajay Felix</h1><p class="role">Data Engineer</p>
      <p class="tag">Moves banking data and proves it arrived right.</p></div>
-     <img class="photo" src="ajay-felix.jpg" width="835" height="1044" alt="Ajay Felix, data engineer in Chennai"></div>
-    <dl class="facts"><div><dt>Experience</dt><dd>5+ years in banking data</dd></div><div><dt>Focus</dt><dd>ETL and data migration</dd></div><div><dt>Core tools</dt><dd>SQL, Python, Databricks</dd></div><div><dt>Based in</dt><dd>Chennai, India</dd></div></dl>
+     <img class="photo" fetchpriority="high" src="ajay-felix.jpg" width="835" height="1044" alt="Ajay Felix, data engineer in Chennai"></div>
+    <dl class="facts"><div><dt>Experience</dt><dd>5+ years in banking data</dd></div><div><dt>Focus</dt><dd>ETL and data migration</dd></div><div><dt>Core tools</dt><dd>SQL, Python, DuckDB</dd></div><div><dt>Based in</dt><dd>Chennai, India</dd></div></dl>
    </div>
    <div class="rim"></div>
    <div class="face back">
     <p>I build ETL and data migration pipelines for banks, mostly card and rewards data moving off old core systems.</p>
     <p>I started in testing, so every load gets reconciled against its source. SQL and Python, with 5+ years in banking data.</p>
-    <div class="links"><a class="btn" href="https://www.linkedin.com/in/ajayfelix">LinkedIn</a><a class="btn quiet" href="https://github.com/AjayFelix">GitHub</a></div>
+    <div class="links"><a class="btn clear" href="https://www.linkedin.com/in/ajayfelix">Message on LinkedIn</a><a class="btn clear" href="https://github.com/AjayFelix">View GitHub</a></div>
    </div>
   </div></div>
   <div class="lead"><span>Records leave the old system, get checked, and land in the new one.</span><br><button class="turn" type="button">Turn the card over</button></div>
@@ -232,15 +275,26 @@ footer .links{margin:0;padding:0}
   <article class="glass panel project">
    <div><h3>Pipeshift</h3>
     <p>Moves a 10.6-million-row PostgreSQL database into a star schema in DuckDB or MotherDuck, then proves the data arrived intact: 19 checks compare source and target after every load, and the run fails if any disagree. It also times the same query on both engines to show when the move pays off.</p>
+    <p class="insight"><b>Key insight:</b> PostgreSQL is still faster at 1 million rows. MotherDuck is ahead at 10.6 million.</p>
     <p class="tools">Python, PostgreSQL, DuckDB, MotherDuck, Parquet, Streamlit</p>
-    <a class="btn quiet" href="https://github.com/AjayFelix/Pipeshift">View Pipeshift on GitHub</a></div>
-   <div class="art">
+    <div class="acts"><button class="btn" id="try" type="button" aria-expanded="false" aria-controls="demo">Try the checks</button><a class="btn quiet" href="https://github.com/AjayFelix/Pipeshift">View Pipeshift on GitHub</a></div></div>
+   <div class="art bench">
     <p class="legend" id="rows">Median query time, by rows</p>
     <div class="seg" role="radiogroup" aria-labelledby="rows">
      <label><input type="radio" name="n" value="0"><span>100K</span></label><label><input type="radio" name="n" value="1"><span>1M</span></label><label><input type="radio" name="n" value="2" checked><span>10.6M</span></label></div>
     <div aria-live="polite">
      <div class="eng" id="pg"><div><b>PostgreSQL</b><span>2.068 s</span></div><span class="track"><i style="width:100%"></i></span></div>
      <div class="eng win" id="md"><div><b>MotherDuck</b><span>1.268 s</span></div><span class="track"><i style="width:61%"></i></span></div></div>
+   </div>
+   <div class="demo" id="demo" hidden>
+    <div><h4>Break the data, and see what notices</h4>
+     <fieldset><legend>After the load, what went wrong?</legend>
+      <label><input type="radio" name="f" value="0" checked>Nothing</label>
+      <label><input type="radio" name="f" value="1">412 rows went missing</label>
+      <label><input type="radio" name="f" value="2">Blank scores became zero</label></fieldset></div>
+    <div><table><thead><tr><th scope="col">Check</th><th scope="col">PostgreSQL</th><th scope="col">DuckDB</th><th scope="col">Result</th></tr></thead><tbody></tbody></table>
+     <p class="verdict" role="status"></p>
+     <p class="fine">A simulation based on Pipeshift’s sample data. It shows 5 of the 19 checks.</p></div>
    </div>
   </article>
   <article class="glass panel project">
@@ -254,6 +308,7 @@ footer .links{margin:0;padding:0}
      <text x="10" y="24">Mapping sheet</text><text x="318" y="24">DuckDB star schema</text><text class="sub" x="10" y="192">The sheet, not the code, decides each column</text></svg></div>
    <div><h3>DataBridge</h3>
     <p>Rebuilds a banking-style PostgreSQL database as a DuckDB star schema, with an Excel mapping sheet deciding every target column, so changing the sheet changes the output with no new code. Simple columns use Direct and Fixed rules and complex ones use SQL. The whole sheet is checked before any data moves, and running it twice changes nothing.</p>
+    <p class="insight"><b>Key insight:</b> when the rules live in a sheet, anyone can review a migration without reading the code.</p>
     <p class="tools">Python, PostgreSQL, DuckDB, SQL, Excel, Streamlit</p>
     <a class="btn quiet" href="https://github.com/AjayFelix/DataBridge">View DataBridge on GitHub</a></div>
   </article>
@@ -264,7 +319,8 @@ footer .links{margin:0;padding:0}
   <ol class="time">
    <li class="glass panel"><h3>Tristha Global</h3><p class="when">September 2024 to present, Chennai</p>
     <p>Joined as an ETL tester and moved into ETL development on banking projects.</p>
-    <ul><li>Built a Python tool that migrates card data from IBM AS/400 (DB2) to HPS PowerCARD, staging it in Parquet and capturing every rejected record.</li><li>Performance-tested it at about 1 million rows per main table across 11 source tables.</li><li>Reconciled general ledger and trial balance data between source and target on Oracle.</li><li>Led and mentored a three-person testing team.</li></ul></li>
+    <dl class="nums"><div><dt>rows per main table in performance tests</dt><dd>~1 million</dd></div><div><dt>source tables covered</dt><dd>11</dd></div><div><dt>testers led and mentored</dt><dd>3</dd></div></dl>
+    <ul><li>Built a Python tool that migrates card data from IBM AS/400 (DB2) to HPS PowerCARD, staging it in Parquet and capturing every rejected record.</li><li>Reconciled general ledger and trial balance data between source and target on Oracle.</li></ul></li>
    <li class="glass panel"><h3>Imarticus Learning</h3><p class="when">January 2023 to August 2024</p><p>Took a career break to complete a full stack development programme in Python, Java and JDBC.</p></li>
    <li class="glass panel"><h3>Tata Consultancy Services</h3><p class="when">October 2019 to December 2022</p><p>Tested investment banking data integration, writing complex SQL to compare source, staging and target data on Oracle and Informatica IICS.</p></li>
   </ol>
@@ -285,7 +341,7 @@ footer .links{margin:0;padding:0}
  </section>
 
  <section class="block" id="learning">
-  <h2>Learning now</h2>
+  <div class="head"><h2>Learning now</h2><span class="stamp">Updated December 2026</span></div>
   <div class="now">
    <div class="glass panel"><h3>Databricks</h3><p>Accredited in Databricks Fundamentals, and now learning to build data pipelines on it with PySpark.</p></div>
    <div class="glass panel"><h3>Apache Airflow</h3><p>Learning to schedule and monitor data pipelines as workflows.</p></div>
@@ -295,7 +351,7 @@ footer .links{margin:0;padding:0}
  </section>
  </div>
 </main>
-<footer class="wrap" id="contact"><div class="glass panel"><h2>Let’s talk data</h2><div class="links"><a class="btn" href="https://www.linkedin.com/in/ajayfelix">Message me on LinkedIn</a><a class="btn quiet" href="https://github.com/AjayFelix">See my code on GitHub</a></div></div></footer>
+<footer class="wrap" id="contact"><div class="glass panel"><div><h2>Let’s talk data</h2><p class="aim">I’m looking for a data engineer role in banking, and I’m open to Singapore.</p></div><div class="links"><a class="btn" href="https://www.linkedin.com/in/ajayfelix">Message me on LinkedIn</a><a class="btn quiet" href="https://github.com/AjayFelix">See my code on GitHub</a></div></div></footer>
 
 <script>
 const $=s=>document.querySelector(s),root=document.documentElement,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -305,7 +361,13 @@ const view={p:0,mx:0,my:0,scene:null};
 // theme: follow the system until the visitor chooses
 const tog=$(".toggle");
 function paint(){const d=root.dataset.theme==="dark";tog.setAttribute("aria-label","Switch to "+(d?"light":"dark")+" mode");$("meta[name=theme-color]").content=d?"#070a10":"#eef1f5";view.scene?.theme(d)}
-tog.onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch{}paint()};
+tog.onclick=()=>{
+ const next=root.dataset.theme==="dark"?"light":"dark",apply=()=>{root.dataset.theme=next;paint()};try{localStorage.setItem("theme",next)}catch{}
+ if(still||!document.startViewTransition)return apply();
+ const b=tog.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ root.classList.add("swap");const v=document.startViewTransition(apply);
+ v.ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:650,easing:"cubic-bezier(.4,0,.2,1)",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
+ v.finished.finally(()=>root.classList.remove("swap"))};
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",e=>{let s;try{s=localStorage.getItem("theme")}catch{}if(!s){root.dataset.theme=e.matches?"dark":"light";paint()}});
 paint();
 const menu=$(".menu"),nav=$("#nav"),shut=()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")};
@@ -313,25 +375,48 @@ menu.onclick=()=>menu.setAttribute("aria-expanded",nav.classList.toggle("open"))
 addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){shut();menu.focus()}});addEventListener("click",e=>{if(!e.target.closest(".bar"))shut()});
 // card
 const hero=$(".hero"),card=$(".card"),tilt=$(".tilt"),front=$(".front"),back=$(".back"),floor=$(".floor"),turn=$(".turn"),canvas=$("#scene");
-let angle=0,tx=0,ty=0,raf=0;
+let angle=0,speed=0,held=null,tx=0,ty=0,raf=0,last=0,clock=0;
 const span=()=>hero.offsetHeight-innerHeight;
+// scrolling sets where the card should rest; a click holds it on one side until scrolling reaches that side too
+function goal(p){const g=ease(clamp((p-.12)/.62))*180;if(held!==null&&Math.abs(g-held)<1)held=null;return held??g}
 function frame(now){
- const flat=flatQ.matches,p=flat?0:clamp(scrollY/Math.max(1,span())),goal=ease(clamp((p-.12)/.62))*180;
- angle+=(goal-angle)*.16;tx+=(view.mx-tx)*.08;ty+=(view.my-ty)*.08;view.p=p;
- card.style.transform=`rotateY(${angle.toFixed(2)}deg)`;
- tilt.style.transform=`rotateX(${(-ty*5).toFixed(2)}deg) rotateY(${(tx*7).toFixed(2)}deg) translateY(${(Math.sin(now/1700)*5).toFixed(2)}px)`;
- const b=angle>90;front.style.visibility=b?"hidden":"visible";back.style.visibility=b?"visible":"hidden";
- turn.textContent=b?"Turn it back":"Turn the card over";
- floor.style.transform=`scaleX(${(.35+.65*Math.abs(Math.cos(angle*Math.PI/180))).toFixed(3)})`;
+ const dt=Math.min(.05,(now-last)/1000||.016);last=now;clock+=dt;
+ const flat=flatQ.matches,p=flat?0:clamp(scrollY/Math.max(1,span())),g=flat?0:goal(p);
+ for(let k=0;k<4;k++){speed+=((g-angle)*88-speed*13.5)*dt/4;angle+=speed*dt/4}
+ tx+=(view.mx-tx)*.08;ty+=(view.my-ty)*.08;view.p=p;
+ const a=angle*Math.PI/180,turnUp=Math.abs(Math.sin(a)),b=Math.cos(a)<0;
+ card.style.transform=`translateZ(${(turnUp*70).toFixed(1)}px) rotateX(${(turnUp*5).toFixed(2)}deg) rotateY(${angle.toFixed(2)}deg)`;
+ tilt.style.transform=`rotateX(${(-ty*5).toFixed(2)}deg) rotateY(${(tx*7).toFixed(2)}deg) translateY(${(Math.sin(clock/1.7)*5).toFixed(2)}px)`;
+ front.style.visibility=b?"hidden":"visible";back.style.visibility=b?"visible":"hidden";
+ const label=b?"Turn it back":"Turn the card over";if(turn.textContent!==label)turn.textContent=label;
+ floor.style.transform=`scaleX(${(.35+.65*Math.abs(Math.cos(a))).toFixed(3)})`;
  for(const f of[front,back]){f.style.setProperty("--lx",(40+tx*45*(b?-1:1)-angle*.12)+"%");f.style.setProperty("--ly",(5+ty*40)+"%")}
- view.scene?.draw(now);
- const inHero=scrollY<hero.offsetHeight;canvas.style.opacity=inHero&&p<1?1:.1;
+ view.scene?.draw();
+ const inHero=scrollY<hero.offsetHeight;canvas.style.opacity=inHero&&p<1?1:.14;
  raf=inHero&&!document.hidden?requestAnimationFrame(frame):0}
 if(!still){
- const wake=()=>{if(!raf&&scrollY<hero.offsetHeight&&!document.hidden)raf=requestAnimationFrame(frame)};
+ let slow=0;
+ const wake=()=>{if(document.hidden)return;if(scrollY<hero.offsetHeight){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
+  else if(!slow&&!raf)slow=requestAnimationFrame(()=>{slow=0;view.scene?.draw()})};
  addEventListener("scroll",wake,{passive:true});document.addEventListener("visibilitychange",wake);
  if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{view.mx=e.clientX/innerWidth*2-1;view.my=e.clientY/innerHeight*2-1},{passive:true});
- turn.onclick=()=>scrollTo({top:angle>90?0:span()*.8,behavior:"smooth"});wake()}
+ const flip=()=>{held=(held??(angle>90?180:0))>90?0:180;wake()};
+ turn.onclick=flip;card.onclick=e=>{if(!flatQ.matches&&!e.target.closest("a")&&!String(getSelection()))flip()};wake()}
+// the checks: figures from the sample run in the Pipeshift README
+const box=$("#demo"),tryIt=$("#try"),verdict=$(".verdict"),checks=[
+ ["Rows of activity","200,000",{1:"199,588"}],["Total clicks","3,102,336",{1:"Lower"}],["Clicks per course","6 courses",{1:"Differ"}],["Total of scores","Same",{}],["Blank scores","376",{2:"0"}]],
+ say=["Every check agrees, so the run passes.","Three checks catch it, so the run fails. The totals no longer match PostgreSQL.","Only one check catches it. The score total still matches, because adding zeros changes nothing. Counting the blanks gives it away."];
+let turnNo=0;
+async function check(v){
+ const me=++turnNo,tb=box.querySelector("tbody");
+ tb.innerHTML=checks.map(([n,a,x])=>`<tr class="wait ${x[v]?"bad":""}"><th scope="row">${n}</th><td>${a}</td><td class="got">${x[v]??a}</td><td class="out">${x[v]?"Caught":"Match"}</td></tr>`).join("");
+ verdict.textContent="Checking…";
+ for(const r of tb.rows){if(!still)await new Promise(d=>setTimeout(d,150));if(me!==turnNo)return;r.classList.remove("wait")}
+ verdict.textContent=say[v]}
+tryIt.onclick=()=>{box.hidden=!box.hidden;tryIt.setAttribute("aria-expanded",!box.hidden);tryIt.textContent=box.hidden?"Try the checks":"Close the checks";if(!box.hidden){check(+box.querySelector(":checked").value);box.scrollIntoView({block:"nearest",behavior:still?"auto":"smooth"})}};
+box.querySelectorAll("input").forEach(i=>i.onchange=()=>check(+i.value));
+// the bars grow when they come into view
+const bench=$(".bench");"IntersectionObserver"in window&&!still?new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){bench.classList.add("seen");o.disconnect()}},{threshold:.6}).observe(bench):bench.classList.add("seen");
 // benchmark, figures from the Pipeshift README
 const data=[[.027,.218],[.181,.452],[2.068,1.268]];
 document.querySelectorAll(".seg input").forEach(i=>i.onchange=()=>{const d=data[i.value],m=Math.max(...d);["pg","md"].forEach((id,k)=>{const e=$("#"+id);e.querySelector("div span").textContent=d[k].toFixed(3)+" s";e.querySelector("i").style.width=d[k]/m*100+"%";e.classList.toggle("win",d[k]<d[1-k])})});
@@ -346,7 +431,7 @@ async function build(){
  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
  const slab=new T.BoxGeometry(1.7,.34,1.7),tables=[];
  for(let i=0;i<6;i++){const m=new T.Mesh(slab,src);m.userData={y:(i-2.5)*.52,x:(rnd()-.5)*1.5,z:(rnd()-.5),r:(rnd()-.5)*1.5,t:(rnd()-.5)*.6};L.add(m);tables.push(m)}
- const ball=new T.SphereGeometry(1,28,20),hub=new T.Mesh(ball,dst);hub.scale.setScalar(.62);R.add(hub);
+ const ball=new T.SphereGeometry(1,20,14),hub=new T.Mesh(ball,dst);hub.scale.setScalar(.62);R.add(hub);
  const pts=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2+.3,v=new T.Vector3(Math.cos(a)*1.75,Math.sin(a)*1.75,Math.sin(i*2.1)*.7),m=new T.Mesh(ball,dst);m.scale.setScalar(.27);m.position.copy(v);R.add(m);pts.push(new T.Vector3(),v,v,new T.Vector3(Math.cos(a+Math.PI/3)*1.75,Math.sin(a+Math.PI/3)*1.75,Math.sin(((i+1)%6)*2.1)*.7))}
  R.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),line));
  const N=innerWidth<700?46:84,pk=new T.InstancedMesh(new T.BoxGeometry(.095,.095,.095),new T.MeshBasicMaterial({transparent:true}),N);s.add(pk);
@@ -354,18 +439,21 @@ async function build(){
  const A=new T.Color,B=new T.Color,c=new T.Color,o=new T.Object3D;let X=5.6,Y=0,tall=false;
  function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;tall=w/h<.95;cam.updateProjectionMatrix();
   const H=Math.tan(17.5*Math.PI/180)*15,W=H*cam.aspect;X=tall?W*.74:Math.min(W*.83,6.6);Y=tall?H*(w>640?.26:.4):0;
-  const k=tall?.36:Math.min(.66,W/11);L.scale.setScalar(k);R.scale.setScalar(k);L.position.set(-X,Y,0);R.position.set(X,-Y,0);draw(performance.now())}
- function draw(now){const t=now/1000,tidy=ease(clamp(view.p*1.4));
+  const k=tall?.36:Math.min(.66,W/11);L.scale.setScalar(k);R.scale.setScalar(k);L.position.set(-X,Y,0);R.position.set(X,-Y,0);draw()}
+ function draw(){const t=clock,sc=Math.min(scrollY/innerHeight,9),tidy=ease(clamp(view.p*1.4));
+  L.position.y=Y+sc*.3;R.position.y=-Y-sc*.22;
   tables.forEach(m=>{const u=m.userData,q=1-tidy;m.position.set(u.x*q,u.y+Math.sin(t*.6+u.y*3)*.05,u.z*q);m.rotation.set(u.t*q,u.r*q,u.t*q*.6)});
-  L.rotation.set(.45,.6+t*.05+view.mx*.12,0);R.rotation.set(view.my*.12,Math.sin(t*.22)*.45+view.mx*.12,t*.05);
+  L.rotation.set(.45,.6+t*.05+sc*.3+view.mx*.12,0);R.rotation.set(view.my*.12,Math.sin(t*.22)*.45+sc*.22+view.mx*.12,t*.05);
   path.forEach((q,i)=>{const k=(q.o+(still?0:t*q.v))%1,h=1-k,y0=Y+q.a*.5,y1=-Y+q.a*.25,w=ease(k);
    o.position.set(-X+2*X*k,y0*(1-w)+y1*w+q.b*k*h*2.4,-1.2+q.z*k*h*4);o.rotation.set(t*h+q.e,t*h*.7,q.e*h);o.scale.setScalar(clamp(Math.min(k,h)*9)*(tall?.8:1)+.001);o.updateMatrix();pk.setMatrixAt(i,o.matrix);
    pk.setColorAt(i,c.copy(A).lerp(B,ease(clamp((k-.4)/.2))))});
   pk.instanceMatrix.needsUpdate=true;pk.instanceColor.needsUpdate=true;r.render(s,cam)}
- function theme(d){A.set(d?0xf2b05e:0xd98a26);B.set(d?0x5fd9c4:0x169c8a);src.color.set(d?0x9a6a30:0xf0c58e);dst.color.set(d?0x2f9c8b:0x7fd3c6);line.color.set(d?0x5fd9c4:0x169c8a);line.opacity=d?.45:.55;src.opacity=dst.opacity=d?.8:.85;draw(performance.now())}
+ function theme(d){A.set(d?0xf2b05e:0xd98a26);B.set(d?0x5fd9c4:0x169c8a);src.color.set(d?0x9a6a30:0xf0c58e);dst.color.set(d?0x2f9c8b:0x7fd3c6);line.color.set(d?0x5fd9c4:0x169c8a);line.opacity=d?.45:.55;src.opacity=dst.opacity=d?.8:.85;draw()}
  view.scene={draw,theme};theme(root.dataset.theme==="dark");size();addEventListener("resize",size)}
 const go=()=>build().catch(()=>canvas.remove());
-"requestIdleCallback"in window?requestIdleCallback(go,{timeout:1200}):setTimeout(go,200);
+const later=()=>"requestIdleCallback"in window?requestIdleCallback(go,{timeout:1500}):setTimeout(go,300);
+// text and photo first, 3D last, and not at all when the visitor is saving data
+if(!navigator.connection?.saveData)document.readyState==="complete"?later():addEventListener("load",later);
 </script>
 </body>
 </html>
