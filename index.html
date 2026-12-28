@@ -8,209 +8,349 @@
 <link rel="canonical" href="https://ajayfelix.dev/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Ajay Felix, Data Engineer">
-<meta property="og:description" content="ETL and data migration for banks, with SQL and Python.">
+<meta property="og:description" content="Moves banking data and proves it arrived right.">
 <meta property="og:url" content="https://ajayfelix.dev/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M0 0h32v8H0zM0 16h32v8H0z' fill='%23a9d3b2'/%3E%3Cpath d='M8 17l6 6 11-14' fill='none' stroke='%23123b2e' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/latin-400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/latin-600.css">
+<meta property="og:image" content="https://ajayfelix.dev/ajay-felix.jpg">
+<meta property="og:image:alt" content="Ajay Felix, data engineer in Chennai">
+<meta name="robots" content="max-image-preview:large">
+<meta name="theme-color" content="#eef1f5">
+<script>
+(()=>{let t;try{t=localStorage.getItem("theme")}catch{}
+document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+document.documentElement.classList.add("js")})()
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","url":"https://ajayfelix.dev/","mainEntity":{"@type":"Person","name":"Ajay Felix","alternateName":["ajayfelix","AjayFelix"],"jobTitle":"Data Engineer","url":"https://ajayfelix.dev/","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"knowsAbout":["ETL","Data migration","SQL","Python","Data reconciliation"],"sameAs":["https://github.com/AjayFelix","https://www.linkedin.com/in/ajayfelix"]}}
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://ajayfelix.dev/","mainEntity":{"@type":"Person","name":"Ajay Felix","alternateName":["ajayfelix","AjayFelix"],"image":"https://ajayfelix.dev/ajay-felix.jpg","jobTitle":"Data Engineer","url":"https://ajayfelix.dev/","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressCountry":"IN"},"knowsAbout":["ETL","Data migration","SQL","Python","Data reconciliation"],"sameAs":["https://github.com/AjayFelix","https://www.linkedin.com/in/ajayfelix"]}}
 </script>
 <style>
-:root{--ink:#1c2b26;--bottle:#123b2e;--band:#dff0e2;--rule:#a9d3b2;--red:#b3261e;--blue:#1f4fa3;--soft:#4d5f58;
---sans:"Archivo Variable",Archivo,"Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,Consolas,monospace}
+:root{
+ --bg:#eef1f5;--ink:#0c1320;--ink2:#4a5566;--source:#b8690a;--ok:#0a7568;
+ --glass:rgba(255,255,255,.58);--glass-card:rgba(255,255,255,.42);--edge:rgba(255,255,255,.95);--line:rgba(12,19,32,.1);
+ --shadow:0 1px 2px rgba(20,32,54,.05),0 24px 60px -20px rgba(20,32,54,.2);
+ --glow-a:rgba(240,170,80,.26);--glow-b:rgba(40,180,160,.26);
+ --font:-apple-system,BlinkMacSystemFont,"Inter Variable",Inter,"Segoe UI",sans-serif}
+[data-theme=dark]{
+ --bg:#070a10;--ink:#f3f6fa;--ink2:#a3aebd;--source:#f2b05e;--ok:#5fd9c4;
+ --glass:rgba(30,38,52,.5);--glass-card:rgba(38,48,66,.4);--edge:rgba(255,255,255,.2);--line:rgba(255,255,255,.1);
+ --shadow:0 1px 1px rgba(0,0,0,.4),0 30px 70px -20px rgba(0,0,0,.75);
+ --glow-a:rgba(214,130,40,.2);--glow-b:rgba(30,160,142,.22)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;color-scheme:light}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 var(--sans)}
-a{color:var(--blue);text-underline-offset:.2em}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.wrap{width:min(68rem,100% - 2.5rem);margin-inline:auto}
-header{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;align-items:baseline;padding-block:1.5rem}
-header strong{font-stretch:115%;font-weight:700;color:var(--bottle)}
-nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
-nav a{color:var(--ink);padding-block:.4rem}
-h1,h2,h3{color:var(--bottle);text-wrap:balance;margin:0}
-h1{font-size:clamp(2.3rem,6.2vw,4.6rem);line-height:1.02;font-weight:750;font-stretch:88%;letter-spacing:-.02em;max-width:17ch;padding-top:clamp(1.5rem,5vw,4rem)}
-.intro{font-size:1.2rem;line-height:1.5;max-width:58ch;margin:1.5rem 0 2.5rem}
-h2{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.1;font-weight:700;font-stretch:88%}
-h3{font-size:1.35rem;line-height:1.25;font-weight:700}
-p{margin:.6rem 0;max-width:66ch}
+html{background:var(--bg);color-scheme:light;scroll-behavior:smooth;scroll-padding-top:5.5rem}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);font:400 1.0625rem/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html,.glass,.face{transition:background-color .45s,border-color .45s}
+a{color:inherit;text-underline-offset:.22em;text-decoration-color:var(--ok)}
+:focus-visible{outline:3px solid var(--ok);outline-offset:4px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.06;font-weight:650;letter-spacing:-.035em;text-wrap:balance}
+h3{font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.15;font-weight:640;letter-spacing:-.025em}
+.wrap{width:min(66rem,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--bg);padding:.5rem 1rem}
 
-/* green-bar printout */
-.sheet{position:relative;border:1px solid var(--rule);background:#fff;padding:0 2.4rem}
-.sheet::before,.sheet::after{content:"";position:absolute;top:0;bottom:0;width:2rem;
- background:radial-gradient(circle at 50% 50%,#fff 0 .32rem,var(--rule) .33rem .39rem,transparent .4rem) 0 0/2rem 1.6rem}
-.sheet::before{left:0;border-right:1px dashed var(--rule)}
-.sheet::after{right:0;border-left:1px dashed var(--rule)}
-.sheet-head{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;padding:1.1rem .9rem}
-.sheet-head p{margin:.2rem 0 0;color:var(--soft);font-size:.95rem}
-button{font:600 1rem/1 var(--sans);color:#fff;background:var(--bottle);border:0;border-radius:3px;padding:.95rem 1.25rem;min-height:2.75rem;cursor:pointer}
-button:hover{background:#0b2a20}
-button:disabled{background:#5d7a6e;cursor:default}
-table{border-collapse:collapse;width:100%;font:400 .875rem/1.45 var(--mono);font-variant-numeric:tabular-nums}
-th{font:600 .9rem/1.3 var(--sans);text-align:left;color:var(--bottle);border-block:1px solid var(--rule);background:#fff}
-th,td{padding:.55rem .9rem}
-.num{text-align:right}
-tbody tr:nth-child(odd){background:var(--band)}
-#recon td:first-child{white-space:pre}
-#recon .result{font-family:var(--sans);font-size:.95rem;width:15rem}
-#recon tr.bad td{color:var(--red);font-weight:600}
-#recon tr.bad td:first-child,#recon tr.bad td:nth-child(2){font-weight:400;color:var(--ink)}
-.status{padding:1rem .9rem 1.2rem;border-top:1px solid var(--rule);min-height:6.4rem}
-.status p{margin:0;max-width:74ch}
-.status b{color:var(--bottle)}
+.backdrop{position:fixed;inset:0;z-index:-1;background:radial-gradient(50rem 40rem at 12% 45%,var(--glow-a),transparent 70%),radial-gradient(54rem 44rem at 88% 50%,var(--glow-b),transparent 70%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}
 
-section{padding-top:clamp(4rem,9vw,7rem)}
-.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem 3rem;padding-top:2rem;align-items:start}
-.project+.project{margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:2.5rem}
-.project.solo{grid-template-columns:minmax(0,1fr)}
-.tools{color:var(--soft);font-size:.98rem}
-.win{font-weight:600;color:var(--bottle)}
-caption{caption-side:bottom;text-align:left;font:400 .92rem/1.45 var(--sans);color:var(--soft);padding:.7rem .9rem 0}
-.job,.skills>div{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:.3rem 2.5rem;padding-block:1.5rem;border-bottom:1px solid var(--rule)}
-.jobs,.skills{margin:1.2rem 0 0}
-.when,.skills dt{color:var(--soft)}
-.skills dt{font-weight:600;color:var(--bottle)}
-.skills dd{margin:0}
-.skills>div{padding-block:.85rem}
-ul{padding-left:1.1rem;margin:.6rem 0;max-width:66ch}
-li{margin:.35rem 0}
-li::marker{color:var(--bottle)}
-.contact{padding-bottom:5rem}
-.contact p{font-size:1.2rem}
-@media (max-width:46rem){
- .sheet{padding:0 1.35rem}.sheet::before,.sheet::after{width:1.2rem;background-size:1.2rem 1.6rem}
- .project,.job,.skills>div{grid-template-columns:minmax(0,1fr)}
- .sheet-head,.status{padding-inline:.5rem}
- #recon thead{display:none}
- #recon tr{display:grid;grid-template-columns:auto 1fr;padding:.5rem}
- #recon td{padding:.1rem 0}
- #recon td:first-child{grid-column:1/-1;font-size:min(.8rem,3vw)}
- #recon .num{text-align:left;padding-left:1rem}
- #recon .result{grid-column:1/-1;width:auto}
- .bench{font-size:.8rem}.bench th,.bench td{padding-inline:.45rem}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:28px;box-shadow:var(--shadow);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+
+.bar{position:fixed;z-index:10;top:1rem;left:50%;transform:translateX(-50%);width:min(66rem,100% - 2rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.4rem .4rem .4rem 1.3rem;border-radius:999px}
+.bar>a{font-weight:650;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.bar nav{display:flex;gap:1.5rem;margin-left:auto}
+.bar nav a{font-size:.95rem;color:var(--ink2);text-decoration:none;padding:.5rem 0}
+.bar nav a:hover{color:var(--ink)}
+.toggle{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:var(--line);color:var(--ink);cursor:pointer}
+.toggle svg{width:1.2rem;transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+[data-theme=dark] .toggle svg{transform:rotate(180deg)}
+
+/* hero: the page holds still while the card turns */
+.hero{height:230vh;height:230svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:35rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1.8rem,4.5vh,3.2rem);padding:5.5rem 1.25rem 1.5rem;perspective:1500px}
+.tilt,.card{transform-style:preserve-3d}
+.tilt{position:relative;width:min(48rem,100%);height:min(28rem,58vh);min-height:19.5rem}
+.card{position:absolute;inset:0;will-change:transform}
+.face{position:absolute;inset:0;overflow:hidden;border-radius:32px;border:1px solid var(--edge);background:linear-gradient(140deg,rgba(255,255,255,.22),transparent 45%),var(--glass-card);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 1px 0 var(--edge),inset 0 -1px 0 var(--line);padding:clamp(1.3rem,min(4vw,4.4vh),2.5rem);display:flex;flex-direction:column}
+[data-theme=dark] .face{background:linear-gradient(140deg,rgba(255,255,255,.09),transparent 45%),var(--glass-card)}
+.front{transform:translateZ(5px)}
+.back{transform:rotateY(180deg) translateZ(5px)}
+.js .back{visibility:hidden}
+.rim{position:absolute;inset:0;border-radius:32px;border:1px solid var(--edge);opacity:.55}
+.face::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(24rem 18rem at var(--lx,28%) var(--ly,0%),rgba(255,255,255,.34),transparent 70%)}
+[data-theme=dark] .face::after{opacity:.35}
+.front{justify-content:space-between;gap:1rem}
+.who{display:flex;justify-content:space-between;gap:1.5rem;flex:1;min-height:0}
+.who>div{display:flex;flex-direction:column;min-width:0}
+.front h1{font-size:clamp(2.6rem,min(8.4vw,11vh),5rem);line-height:.96;font-weight:660;letter-spacing:-.05em;margin-left:-.04em;white-space:nowrap}
+.front .role{font-size:clamp(1.1rem,2.4vw,1.45rem);color:var(--ink2);margin-top:.6rem;letter-spacing:-.01em}
+.front .tag{margin-top:auto;font-size:clamp(1.05rem,2.2vw,1.35rem);line-height:1.3;font-weight:560;letter-spacing:-.018em;max-width:21ch}
+.photo{flex:none;height:100%;width:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:22px;border:1px solid var(--edge);box-shadow:0 14px 34px -14px rgba(12,24,44,.5)}
+[data-theme=dark] .photo{filter:brightness(.92)}
+.facts{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.6rem 1.2rem;margin:0;padding-top:1rem;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.facts dt{font-size:.85rem;color:var(--ink2);line-height:1.35}
+.facts dd{margin:0;font-size:.95rem;font-weight:580;letter-spacing:-.01em;line-height:1.35}
+.back p{font-size:clamp(1.05rem,2.3vw,1.3rem);line-height:1.45;letter-spacing:-.012em;max-width:36ch}
+.back p+p{color:var(--ink2);font-size:1rem;margin-top:.9rem;max-width:44ch}
+.links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:auto;padding-top:1.2rem}
+.btn{display:inline-flex;align-items:center;min-height:2.9rem;padding:0 1.35rem;border-radius:999px;font:600 1rem var(--font);text-decoration:none;background:var(--ink);color:var(--bg);border:1px solid var(--ink)}
+.btn.quiet{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.btn:hover{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.floor{position:absolute;left:8%;right:8%;bottom:-2.6rem;height:2.6rem;border-radius:50%;background:rgba(16,28,48,.34);filter:blur(24px)}
+[data-theme=dark] .floor{background:#000}
+.lead{position:relative;z-index:1;text-align:center;color:var(--ink2);max-width:46ch}
+.turn{font:600 1rem var(--font);color:var(--ink);background:none;border:0;padding:.7rem;margin-top:.3rem;cursor:pointer;text-decoration:underline;text-decoration-color:var(--ok);text-underline-offset:.3em}
+
+section.block{padding-top:clamp(6rem,14vw,10rem)}
+.block>h2{margin-bottom:clamp(1.8rem,4vw,3rem)}
+.panel{padding:clamp(1.5rem,4.5vw,3.5rem)}
+.story p{font-size:clamp(1.3rem,2.9vw,2rem);line-height:1.34;letter-spacing:-.022em;font-weight:500;max-width:34ch;text-wrap:pretty}
+.story{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem 4rem;align-items:end}
+.story p+p{font-size:1.0625rem;line-height:1.6;letter-spacing:0;font-weight:400;color:var(--ink2)}
+
+.project{display:grid;grid-template-columns:1fr 1.1fr;gap:2.5rem 4rem;align-items:center}
+.project+.project{margin-top:1.5rem;grid-template-columns:1.1fr 1fr}
+.project p{margin-top:.9rem;max-width:46ch}
+.project .tools{color:var(--ink2);font-size:.97rem}
+.project .btn{margin-top:1.5rem}
+.seg{display:flex;border-radius:999px;background:var(--line);padding:4px;margin:0 0 1.8rem;border:0}
+.seg legend{padding:0;margin-bottom:.8rem;font-weight:600}
+.seg label{flex:1;position:relative;cursor:pointer;text-align:center}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:block;padding:.62rem .3rem;border-radius:999px;font-size:.95rem;font-weight:560;color:var(--ink2);transition:background-color .25s,color .25s}
+.seg input:checked+span{background:var(--bg);color:var(--ink);box-shadow:0 2px 8px rgba(10,20,40,.14)}
+.seg input:focus-visible+span{outline:3px solid var(--ok);outline-offset:2px}
+.legend{font-weight:600;margin:0 0 .8rem!important}
+.eng{margin-top:1.1rem}
+.eng div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.eng b{font-weight:600}
+.track{display:block!important;height:12px;border-radius:9px;background:var(--line);margin-top:.45rem;overflow:hidden}
+.track i{display:block;height:100%;border-radius:9px;background:var(--ink2);opacity:.55;transition:width .7s cubic-bezier(.2,.8,.2,1),background-color .3s}
+.eng.win .track i{background:var(--ok);opacity:1}
+.eng.win b::after{content:" (faster)";color:var(--ok)}
+.flow{width:100%;height:auto;display:block}
+.flow text{font:560 13px var(--font);fill:var(--ink)}
+.flow .sub{font-weight:400;fill:var(--ink2)}
+
+.time{list-style:none;margin:0;padding:0 0 0 2.4rem;position:relative}
+.time::before{content:"";position:absolute;left:6px;top:2.4rem;bottom:3rem;width:2px;border-radius:2px;background:linear-gradient(var(--ok),var(--source))}
+.time li.panel{position:relative;padding:clamp(1.4rem,3.4vw,2.4rem)}
+.time li.panel+li{margin-top:1.2rem}
+.time li.panel::before{content:"";position:absolute;left:calc(-2.4rem - 1px);top:2.5rem;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--ok)}
+.time li:last-child::before{border-color:var(--source)!important}
+.time .when{color:var(--ink2);margin-top:.25rem}
+.time p,.time ul{max-width:62ch}.time p{margin-top:.8rem}
+.time ul{margin:.7rem 0 0;padding-left:1.1rem}.time ul li{margin:.35rem 0}
+.time ul li::marker{color:var(--ok)}
+
+.skills{display:grid;gap:1.6rem}
+.skills>div{display:grid;grid-template-columns:12rem 1fr;gap:.7rem 2rem;align-items:start}
+.skills h3{font-size:1.05rem;letter-spacing:-.01em;padding-top:.5rem}
+.pills{list-style:none;display:flex;flex-wrap:wrap;gap:.55rem;margin:0;padding:0}
+.pills li{padding:.42rem 1rem;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 45%,transparent);font-weight:520}
+.learn .pills li{border-style:dashed;border-color:color-mix(in srgb,var(--source) 60%,transparent);background:none}
+.more{margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.more h3{font-size:1.25rem}.more p{margin-top:.7rem}.more .panel{padding:clamp(1.4rem,3.4vw,2.4rem)}
+
+footer{padding:clamp(6rem,14vw,10rem) 0 2rem}
+footer .panel{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
+footer .links{margin:0;padding:0}
+@media (max-width:52rem){
+ .story,.project,.project+.project,.more{grid-template-columns:minmax(0,1fr)}
+ .project+.project .art{order:2}
+ .skills>div{grid-template-columns:1fr}.skills h3{padding:0}
+ .time{padding-left:1.6rem}.time li.panel::before{left:calc(-1.6rem - 1px)}
+ .glass{border-radius:24px}.bar{border-radius:999px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{nav,button{display:none}}
+.menu{display:none}
+@media (max-width:40rem){
+ .tilt{height:min(33rem,66vh);height:min(33rem,66svh);min-height:23.5rem}
+ .stage{gap:1.6rem;padding-top:5rem}
+ .who{gap:.9rem}.front h1{font-size:clamp(2.2rem,11.4vw,3.2rem);white-space:normal}
+ .photo{height:auto;width:42%;max-height:100%;align-self:flex-start;border-radius:18px}
+ .facts{grid-template-columns:1fr 1fr;justify-content:stretch}.facts dd{font-size:.92rem}
+ .lead span,.lead br{display:none}
+ .menu{display:block;margin-left:auto;font:600 .95rem var(--font);color:var(--ink);background:none;border:0;min-height:2.75rem;padding:0 .9rem;cursor:pointer}
+ .bar nav{display:none;position:absolute;top:calc(100% + .5rem);left:0;right:0;flex-direction:column;gap:0;padding:.6rem 1.4rem;border-radius:24px;background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow)}
+ .bar nav.open{display:flex}.bar nav a{font-size:1.1rem;padding:.75rem 0;color:var(--ink)}
+ .links .btn{padding:0 1.15rem}
+}
+@media (max-width:22rem){.front .tag{font-size:.98rem;padding-top:.5rem}.front .role{font-size:1rem}.front h1{font-size:2.1rem}.tilt{min-height:25rem}.stage{gap:1rem;padding-inline:1rem}}
+@media (min-width:40.01rem) and (max-height:46rem){.lead span,.lead br{display:none}.stage{gap:1.6rem;padding-top:5rem}.tilt{height:min(28rem,66vh)}}
+/* short screens (a phone on its side) and reduced motion: both sides shown, no flip */
+.flat .hero{height:auto}.flat .stage{position:static;height:auto;min-height:0;perspective:none;padding-top:6.5rem}
+.flat .tilt{height:auto;min-height:0;transform:none!important}
+.flat .card{position:static;display:grid;gap:1.2rem;transform:none!important}
+.flat .face{position:relative;transform:none;visibility:visible!important;min-height:19rem}
+.flat .rim,.flat .floor,.flat .turn{display:none}.flat .photo{height:12rem}
+@media (max-width:40rem){.flat .photo{height:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-transparency:reduce){.glass,.face{background:var(--bg)!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
-<header class="wrap">
- <strong>Ajay Felix</strong>
- <nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<a class="skip" href="#about">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><canvas id="scene"></canvas></div>
+<header class="bar glass">
+ <a href="#top">Ajay Felix</a>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+ <button class="toggle" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </header>
-<main class="wrap">
- <h1>Ajay Felix moves banking data and proves it arrived right.</h1>
- <p class="intro">I’m a data engineer in Chennai, India. I started out testing ETL pipelines and now build them, mostly for card and rewards data moving off old core systems.</p>
+<main id="top">
+ <div class="hero"><div class="stage">
+  <div class="tilt"><div class="floor"></div><div class="card">
+   <div class="face front">
+    <div class="who"><div><h1>Ajay Felix</h1><p class="role">Data Engineer</p>
+     <p class="tag">Moves banking data and proves it arrived right.</p></div>
+     <img class="photo" src="ajay-felix.jpg" width="835" height="1044" alt="Ajay Felix, data engineer in Chennai"></div>
+    <dl class="facts"><div><dt>Experience</dt><dd>5+ years in banking data</dd></div><div><dt>Focus</dt><dd>ETL and data migration</dd></div><div><dt>Core tools</dt><dd>SQL, Python, Informatica</dd></div><div><dt>Based in</dt><dd>Chennai, India</dd></div></dl>
+   </div>
+   <div class="rim"></div>
+   <div class="face back">
+    <p>I build ETL and data migration pipelines for banks, mostly card and rewards data moving off old core systems.</p>
+    <p>I started in testing, so every load gets reconciled against its source. SQL and Python, with 5+ years in banking data.</p>
+    <div class="links"><a class="btn" href="https://www.linkedin.com/in/ajayfelix">LinkedIn</a><a class="btn quiet" href="https://github.com/AjayFelix">GitHub</a></div>
+   </div>
+  </div></div>
+  <div class="lead"><span>Records leave the old system, get checked, and land in the new one.</span><br><button class="turn" type="button">Turn the card over</button></div>
+ </div></div>
 
- <div class="sheet">
-  <div class="sheet-head">
-   <div><h3>Try a small migration</h3><p>Eight made-up card records, from a fixed-length file to a database table.</p></div>
-   <button id="go" type="button">Run the migration</button>
+ <div class="wrap">
+ <section class="block" id="about">
+  <h2>From testing data to moving it</h2>
+  <div class="glass panel story">
+   <p>I spent years finding what broke when banks moved their data. Now I build the pipelines, and I build the checks in from the start.</p>
+   <p>I began as an ETL tester on investment banking data, comparing source, staging and target with SQL. Today I develop migrations for card and rewards data, from IBM AS/400 to HPS PowerCARD, where a wrong decimal place matters as much as a missing row.</p>
   </div>
-  <table id="recon">
-   <thead><tr><th scope="col">Source record</th><th scope="col">Expiry</th><th scope="col" class="num">Credit limit</th><th scope="col">Check</th></tr></thead>
-   <tbody></tbody>
-  </table>
-  <div class="status" role="status" aria-live="polite"><p id="msg">Each source line packs a card reference, name, currency, expiry and limit into 36 characters. Run it to see what lands in the target.</p></div>
- </div>
+ </section>
 
- <section id="projects">
+ <section class="block" id="projects">
   <h2>Projects</h2>
-  <article class="project">
-   <div>
-    <h3><a href="https://github.com/AjayFelix/Pipeshift">Pipeshift</a></h3>
-    <p>Moves a public dataset of university course activity from PostgreSQL into a star schema in MotherDuck, a cloud analytics database. A dashboard runs each stage and compares the two engines on the same query.</p>
-    <p>Tests check that every stage keeps its row counts, so no rows are lost in the joins.</p>
+  <article class="glass panel project">
+   <div><h3>Pipeshift</h3>
+    <p>Moves 10.6 million rows from PostgreSQL into a star schema in MotherDuck, then runs the same query on both to show when the move pays off.</p>
     <p class="tools">Python, PostgreSQL, DuckDB, MotherDuck, Parquet, Streamlit</p>
+    <a class="btn quiet" href="https://github.com/AjayFelix/Pipeshift">View Pipeshift on GitHub</a></div>
+   <div class="art">
+    <p class="legend" id="rows">Median query time, by rows</p>
+    <div class="seg" role="radiogroup" aria-labelledby="rows">
+     <label><input type="radio" name="n" value="0"><span>100K</span></label><label><input type="radio" name="n" value="1"><span>1M</span></label><label><input type="radio" name="n" value="2" checked><span>10.6M</span></label></div>
+    <div aria-live="polite">
+     <div class="eng" id="pg"><div><b>PostgreSQL</b><span>2.068 s</span></div><span class="track"><i style="width:100%"></i></span></div>
+     <div class="eng win" id="md"><div><b>MotherDuck</b><span>1.268 s</span></div><span class="track"><i style="width:61%"></i></span></div></div>
    </div>
-   <table class="bench">
-    <caption>Median query time over three runs. PostgreSQL wins on small data, and MotherDuck wins at full size.</caption>
-    <thead><tr><th scope="col" class="num">Rows</th><th scope="col" class="num">PostgreSQL</th><th scope="col" class="num">MotherDuck</th></tr></thead>
-    <tbody>
-     <tr><td class="num">100,000</td><td class="num win">0.027 s</td><td class="num">0.218 s</td></tr>
-     <tr><td class="num">1,000,000</td><td class="num win">0.181 s</td><td class="num">0.452 s</td></tr>
-     <tr><td class="num">10,655,280</td><td class="num">2.068 s</td><td class="num win">1.268 s</td></tr>
-    </tbody>
-   </table>
   </article>
-  <article class="project solo">
-   <div>
-    <h3><a href="https://github.com/AjayFelix/DataBridge">DataBridge</a></h3>
-    <p>Takes a banking-style PostgreSQL database of six normalised tables and rebuilds it as a DuckDB star schema for reporting. It can load only what changed since the last run, and it removes duplicates by primary key so a rerun is safe.</p>
+  <article class="glass panel project">
+   <div class="art"><svg class="flow" viewBox="0 0 460 210" role="img" aria-label="Only rows after the last saved position are loaded from PostgreSQL into DuckDB">
+     <g fill="var(--ink2)" opacity=".28"><rect x="10" y="40" width="150" height="18" rx="6"/><rect x="10" y="64" width="150" height="18" rx="6"/><rect x="10" y="88" width="150" height="18" rx="6"/></g>
+     <g fill="var(--source)"><rect x="10" y="124" width="150" height="18" rx="6"/><rect x="10" y="148" width="150" height="18" rx="6"/></g>
+     <path d="M2 115h166" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/>
+     <path d="M172 133C230 133 236 100 292 100M172 157C236 157 240 112 292 112" fill="none" stroke="var(--ok)" stroke-width="2"/>
+     <g stroke="var(--ok)" stroke-width="2"><path d="M370 106 326 62M370 106l46-44M370 106l-44 46M370 106l46 46"/><g fill="var(--bg)"><circle cx="322" cy="58" r="13"/><circle cx="420" cy="58" r="13"/><circle cx="322" cy="156" r="13"/><circle cx="420" cy="156" r="13"/></g><circle cx="370" cy="106" r="24" fill="var(--ok)"/></g>
+     <text x="10" y="24">PostgreSQL</text><text x="318" y="24">DuckDB star schema</text><text class="sub" x="10" y="192">Only new rows are loaded</text></svg></div>
+   <div><h3>DataBridge</h3>
+    <p>Rebuilds a banking-style PostgreSQL database as a DuckDB star schema for reporting. It remembers where the last run stopped, loads only what is new, and removes duplicates by primary key.</p>
     <p class="tools">Python, pandas, PostgreSQL, DuckDB, Parquet, Streamlit</p>
-   </div>
+    <a class="btn quiet" href="https://github.com/AjayFelix/DataBridge">View DataBridge on GitHub</a></div>
   </article>
  </section>
 
- <section id="experience">
+ <section class="block" id="experience">
   <h2>Experience</h2>
-  <div class="jobs">
-   <article class="job"><div class="when">Sep 2024 to present</div><div>
-    <h3>Tristha Global, Chennai</h3>
+  <ol class="time">
+   <li class="glass panel"><h3>Tristha Global</h3><p class="when">September 2024 to present, Chennai</p>
     <p>Joined as an ETL tester and moved into ETL development on banking projects.</p>
-    <ul>
-     <li>Built a Python tool that migrates card data from IBM AS/400 (DB2) to HPS PowerCARD, staging it in Parquet and capturing every rejected record.</li>
-     <li>Performance-tested it at about 1 million rows per main table across 11 source tables.</li>
-     <li>Reconciled general ledger and trial balance data between source and target on Oracle.</li>
-     <li>Led and mentored a three-person testing team.</li>
-    </ul></div></article>
-   <article class="job"><div class="when">Jan 2023 to Aug 2024</div><div>
-    <h3>Imarticus Learning</h3>
-    <p>Took a career break to complete a full stack development programme in Python, Java and JDBC.</p></div></article>
-   <article class="job"><div class="when">Oct 2019 to Dec 2022</div><div>
-    <h3>Tata Consultancy Services</h3>
-    <p>Tested investment banking data integration, writing complex SQL to compare source, staging and target data on Oracle and Informatica IICS.</p></div></article>
+    <ul><li>Built a Python tool that migrates card data from IBM AS/400 (DB2) to HPS PowerCARD, staging it in Parquet and capturing every rejected record.</li><li>Performance-tested it at about 1 million rows per main table across 11 source tables.</li><li>Reconciled general ledger and trial balance data between source and target on Oracle.</li><li>Led and mentored a three-person testing team.</li></ul></li>
+   <li class="glass panel"><h3>Imarticus Learning</h3><p class="when">January 2023 to August 2024</p><p>Took a career break to complete a full stack development programme in Python, Java and JDBC.</p></li>
+   <li class="glass panel"><h3>Tata Consultancy Services</h3><p class="when">October 2019 to December 2022</p><p>Tested investment banking data integration, writing complex SQL to compare source, staging and target data on Oracle and Informatica IICS.</p></li>
+  </ol>
+ </section>
+
+ <section class="block" id="skills">
+  <h2>Skills</h2>
+  <div class="glass panel skills">
+   <div><h3>Languages</h3><ul class="pills"><li>SQL</li><li>Python</li><li>Java</li></ul></div>
+   <div><h3>ETL and migration</h3><ul class="pills"><li>Informatica IICS</li><li>DuckDB</li><li>Parquet</li><li>JDBC</li><li>Streamlit</li></ul></div>
+   <div><h3>Databases</h3><ul class="pills"><li>Oracle</li><li>SQL Server</li><li>DB2 on AS/400</li><li>SQLite</li></ul></div>
+   <div><h3>Working knowledge</h3><ul class="pills"><li>Hadoop</li><li>Spark</li></ul></div>
+   <div class="learn"><h3>Learning now</h3><ul class="pills"><li>Databricks</li><li>PySpark</li><li>Snowflake</li><li>Apache Airflow</li><li>Apache Iceberg</li></ul></div>
+  </div>
+  <div class="more">
+   <div class="glass panel"><h3>Certifications</h3><p>Databricks Fundamentals Accreditation</p><p>ISTQB Certified Tester, Foundation Level v4.0</p></div>
+   <div class="glass panel"><h3>Education</h3><p>MCA, SRM Institute of Science and Technology (final result due 2027)</p><p>BSc Mathematics, Loyola College, Chennai</p></div>
   </div>
  </section>
-
- <section id="skills">
-  <h2>Skills and education</h2>
-  <dl class="skills">
-   <div><dt>Languages</dt><dd>SQL, Python, Java</dd></div>
-   <div><dt>ETL and migration</dt><dd>Informatica IICS, Parquet, JDBC, DuckDB, Streamlit</dd></div>
-   <div><dt>Databases</dt><dd>Oracle, SQL Server, DB2 on IBM AS/400, SQLite</dd></div>
-   <div><dt>Big data</dt><dd>Working knowledge of Hadoop and Spark</dd></div>
-   <div><dt>Learning now</dt><dd>Databricks, PySpark, Snowflake, Apache Airflow, Apache Iceberg</dd></div>
-   <div><dt>Certifications</dt><dd>Databricks Fundamentals Accreditation; ISTQB Certified Tester, Foundation Level v4.0</dd></div>
-   <div><dt>Education</dt><dd>MCA, SRM Institute of Science and Technology (final result due 2027)<br>BSc Mathematics, Loyola College, Chennai</dd></div>
-  </dl>
- </section>
-
- <section id="contact" class="contact">
-  <h2>Contact</h2>
-  <p>Message me on <a href="https://www.linkedin.com/in/ajayfelix">LinkedIn</a>, or look through my code on <a href="https://github.com/AjayFelix">GitHub</a>.</p>
- </section>
+ </div>
 </main>
+<footer class="wrap" id="contact"><div class="glass panel"><h2>Let’s talk data</h2><div class="links"><a class="btn" href="https://www.linkedin.com/in/ajayfelix">Message me on LinkedIn</a><a class="btn quiet" href="https://github.com/AjayFelix">See my code on GitHub</a></div></div></footer>
+
 <script>
-// Synthetic records: ref(6) name(12) currency(3) expiry YYYYMM(6) limit in minor units(9)
-const rows=[["C00101","ANITA RAO","INR","202811",25000000],["C00102","JOHN MILLER","USD","202706",500000],["C00103","KENJI ITO","JPY","202903",300000],["C00104","MARIE DUBOIS","EUR","202809",420000],["C00105","RAVI KUMAR","INR","202813",15000000],["C00106","SARA LOPEZ","USD","202712",750000],["C00107","OMAR HADDAD","EUR","203001",310000],["C00108","PRIYA NAIR","INR","202808",9000000]];
-const $=s=>document.querySelector(s),body=$("#recon tbody"),btn=$("#go"),msg=$("#msg");
-const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let fixed=false;
-for(const[r,n,c,e,l]of rows){const tr=body.insertRow();
- tr.insertCell().textContent=r+n.padEnd(12)+c+e+String(l).padStart(9,"0");
- tr.insertCell();tr.insertCell().className="num";tr.insertCell().className="result"}
-const wait=ms=>new Promise(d=>setTimeout(d,still?0:ms));
-async function run(){
- btn.disabled=true;btn.textContent="Running…";
- for(const tr of body.rows){tr.className="";[1,2,3].forEach(i=>tr.cells[i].textContent="")}
- for(let i=0;i<rows.length;i++){
-  await wait(170);
-  const[,,c,e,l]=rows[i],tr=body.rows[i],[,ex,li,re]=tr.cells,m=+e.slice(4);
-  if(m<1||m>12){re.textContent="Rejected: month "+m;tr.className="bad";continue}
-  const places=c==="JPY"&&fixed?0:2,bad=c==="JPY"&&!fixed;
-  ex.textContent=e.slice(0,4)+"-"+e.slice(4);
-  li.textContent=c+" "+(l/10**places).toLocaleString("en-US",{minimumFractionDigits:places});
-  re.textContent=bad?"Mismatch: limit is wrong":"Matches source";if(bad)tr.className="bad"}
- btn.disabled=false;
- if(!fixed){btn.textContent="Fix the mapping and rerun";
-  msg.innerHTML="<b>8 read, 7 loaded, 1 rejected, 1 mismatch.</b> The row counts add up, but the yen limit is 100 times too small. Yen has no decimal places, and the mapping assumed two. A count check alone would have missed it.";fixed=true}
- else{btn.textContent="Start again";
-  msg.innerHTML="<b>8 read, 7 loaded, 1 rejected, 0 mismatches.</b> The yen limit is now right. The record with month 13 stays in the reject file, because guessing a customer’s expiry date is worse than asking the source team.";fixed=false}}
-btn.addEventListener("click",run);
+const $=s=>document.querySelector(s),root=document.documentElement,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t);
+const flatQ=matchMedia("(prefers-reduced-motion:reduce),(max-height:33rem)"),setFlat=()=>root.classList.toggle("flat",flatQ.matches);setFlat();flatQ.addEventListener("change",setFlat);
+const view={p:0,mx:0,my:0,scene:null};
+// theme: follow the system until the visitor chooses
+const tog=$(".toggle");
+function paint(){const d=root.dataset.theme==="dark";tog.setAttribute("aria-label","Switch to "+(d?"light":"dark")+" mode");$("meta[name=theme-color]").content=d?"#070a10":"#eef1f5";view.scene?.theme(d)}
+tog.onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch{}paint()};
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",e=>{let s;try{s=localStorage.getItem("theme")}catch{}if(!s){root.dataset.theme=e.matches?"dark":"light";paint()}});
+paint();
+const menu=$(".menu"),nav=$("#nav"),shut=()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")};
+menu.onclick=()=>menu.setAttribute("aria-expanded",nav.classList.toggle("open"));nav.onclick=shut;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){shut();menu.focus()}});addEventListener("click",e=>{if(!e.target.closest(".bar"))shut()});
+// card
+const hero=$(".hero"),card=$(".card"),tilt=$(".tilt"),front=$(".front"),back=$(".back"),floor=$(".floor"),turn=$(".turn"),canvas=$("#scene");
+let angle=0,tx=0,ty=0,raf=0;
+const span=()=>hero.offsetHeight-innerHeight;
+function frame(now){
+ const flat=flatQ.matches,p=flat?0:clamp(scrollY/Math.max(1,span())),goal=ease(clamp((p-.12)/.62))*180;
+ angle+=(goal-angle)*.16;tx+=(view.mx-tx)*.08;ty+=(view.my-ty)*.08;view.p=p;
+ card.style.transform=`rotateY(${angle.toFixed(2)}deg)`;
+ tilt.style.transform=`rotateX(${(-ty*5).toFixed(2)}deg) rotateY(${(tx*7).toFixed(2)}deg) translateY(${(Math.sin(now/1700)*5).toFixed(2)}px)`;
+ const b=angle>90;front.style.visibility=b?"hidden":"visible";back.style.visibility=b?"visible":"hidden";
+ turn.textContent=b?"Turn it back":"Turn the card over";
+ floor.style.transform=`scaleX(${(.35+.65*Math.abs(Math.cos(angle*Math.PI/180))).toFixed(3)})`;
+ for(const f of[front,back]){f.style.setProperty("--lx",(40+tx*45*(b?-1:1)-angle*.12)+"%");f.style.setProperty("--ly",(5+ty*40)+"%")}
+ view.scene?.draw(now);
+ const inHero=scrollY<hero.offsetHeight;canvas.style.opacity=inHero&&p<1?1:.1;
+ raf=inHero&&!document.hidden?requestAnimationFrame(frame):0}
+if(!still){
+ const wake=()=>{if(!raf&&scrollY<hero.offsetHeight&&!document.hidden)raf=requestAnimationFrame(frame)};
+ addEventListener("scroll",wake,{passive:true});document.addEventListener("visibilitychange",wake);
+ if(matchMedia("(hover:hover)").matches)addEventListener("pointermove",e=>{view.mx=e.clientX/innerWidth*2-1;view.my=e.clientY/innerHeight*2-1},{passive:true});
+ turn.onclick=()=>scrollTo({top:angle>90?0:span()*.8,behavior:"smooth"});wake()}
+// benchmark, figures from the Pipeshift README
+const data=[[.027,.218],[.181,.452],[2.068,1.268]];
+document.querySelectorAll(".seg input").forEach(i=>i.onchange=()=>{const d=data[i.value],m=Math.max(...d);["pg","md"].forEach((id,k)=>{const e=$("#"+id);e.querySelector("div span").textContent=d[k].toFixed(3)+" s";e.querySelector("i").style.width=d[k]/m*100+"%";e.classList.toggle("win",d[k]<d[1-k])})});
+// 3D: untidy tables, a stream of records, a star schema
+async function build(){
+ const T=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js");
+ const r=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});r.setPixelRatio(Math.min(devicePixelRatio,1.75));
+ const s=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,60);cam.position.z=15;
+ const sky=new T.HemisphereLight(0xffffff,0x8899aa,2.2),sun=new T.DirectionalLight(0xffffff,2.6);sun.position.set(-4,7,8);s.add(sky,sun);
+ const src=new T.MeshStandardMaterial({roughness:.35,metalness:.1,transparent:true}),dst=src.clone(),line=new T.LineBasicMaterial({transparent:true});
+ const L=new T.Group(),R=new T.Group();s.add(L,R);
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const slab=new T.BoxGeometry(1.7,.34,1.7),tables=[];
+ for(let i=0;i<6;i++){const m=new T.Mesh(slab,src);m.userData={y:(i-2.5)*.52,x:(rnd()-.5)*1.5,z:(rnd()-.5),r:(rnd()-.5)*1.5,t:(rnd()-.5)*.6};L.add(m);tables.push(m)}
+ const ball=new T.SphereGeometry(1,28,20),hub=new T.Mesh(ball,dst);hub.scale.setScalar(.62);R.add(hub);
+ const pts=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2+.3,v=new T.Vector3(Math.cos(a)*1.75,Math.sin(a)*1.75,Math.sin(i*2.1)*.7),m=new T.Mesh(ball,dst);m.scale.setScalar(.27);m.position.copy(v);R.add(m);pts.push(new T.Vector3(),v,v,new T.Vector3(Math.cos(a+Math.PI/3)*1.75,Math.sin(a+Math.PI/3)*1.75,Math.sin(((i+1)%6)*2.1)*.7))}
+ R.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),line));
+ const N=innerWidth<700?46:84,pk=new T.InstancedMesh(new T.BoxGeometry(.095,.095,.095),new T.MeshBasicMaterial({transparent:true}),N);s.add(pk);
+ const path=[...Array(N)].map(()=>({o:rnd(),v:.045+rnd()*.035,a:(rnd()-.5)*2.6,b:(rnd()-.5)*5.4,z:(rnd()-.5)*2.4,e:rnd()*6.28}));
+ const A=new T.Color,B=new T.Color,c=new T.Color,o=new T.Object3D;let X=5.6,Y=0,tall=false;
+ function size(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;tall=w/h<.95;cam.updateProjectionMatrix();
+  const H=Math.tan(17.5*Math.PI/180)*15,W=H*cam.aspect;X=tall?W*.74:Math.min(W*.83,6.6);Y=tall?H*(w>640?.26:.4):0;
+  const k=tall?.36:Math.min(.66,W/11);L.scale.setScalar(k);R.scale.setScalar(k);L.position.set(-X,Y,0);R.position.set(X,-Y,0);draw(performance.now())}
+ function draw(now){const t=now/1000,tidy=ease(clamp(view.p*1.4));
+  tables.forEach(m=>{const u=m.userData,q=1-tidy;m.position.set(u.x*q,u.y+Math.sin(t*.6+u.y*3)*.05,u.z*q);m.rotation.set(u.t*q,u.r*q,u.t*q*.6)});
+  L.rotation.set(.45,.6+t*.05+view.mx*.12,0);R.rotation.set(view.my*.12,Math.sin(t*.22)*.45+view.mx*.12,t*.05);
+  path.forEach((q,i)=>{const k=(q.o+(still?0:t*q.v))%1,h=1-k,y0=Y+q.a*.5,y1=-Y+q.a*.25,w=ease(k);
+   o.position.set(-X+2*X*k,y0*(1-w)+y1*w+q.b*k*h*2.4,-1.2+q.z*k*h*4);o.rotation.set(t*h+q.e,t*h*.7,q.e*h);o.scale.setScalar(clamp(Math.min(k,h)*9)*(tall?.8:1)+.001);o.updateMatrix();pk.setMatrixAt(i,o.matrix);
+   pk.setColorAt(i,c.copy(A).lerp(B,ease(clamp((k-.4)/.2))))});
+  pk.instanceMatrix.needsUpdate=true;pk.instanceColor.needsUpdate=true;r.render(s,cam)}
+ function theme(d){A.set(d?0xf2b05e:0xd98a26);B.set(d?0x5fd9c4:0x169c8a);src.color.set(d?0x9a6a30:0xf0c58e);dst.color.set(d?0x2f9c8b:0x7fd3c6);line.color.set(d?0x5fd9c4:0x169c8a);line.opacity=d?.45:.55;src.opacity=dst.opacity=d?.8:.85;draw(performance.now())}
+ view.scene={draw,theme};theme(root.dataset.theme==="dark");size();addEventListener("resize",size)}
+const go=()=>build().catch(()=>canvas.remove());
+"requestIdleCallback"in window?requestIdleCallback(go,{timeout:1200}):setTimeout(go,200);
 </script>
 </body>
 </html>
