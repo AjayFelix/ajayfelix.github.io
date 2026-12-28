@@ -240,7 +240,10 @@ footer .links{margin:0;padding:0}
      <label><input type="radio" name="n" value="0"><span>100K</span></label><label><input type="radio" name="n" value="1"><span>1M</span></label><label><input type="radio" name="n" value="2" checked><span>10.6M</span></label></div>
     <div aria-live="polite">
      <div class="eng" id="pg"><div><b>PostgreSQL</b><span>2.068 s</span></div><span class="track"><i style="width:100%"></i></span></div>
-     <div class="en<article class="glass panel project">
+     <div class="eng win" id="md"><div><b>MotherDuck</b><span>1.268 s</span></div><span class="track"><i style="width:61%"></i></span></div></div>
+   </div>
+  </article>
+  <article class="glass panel project">
    <div class="art"><svg class="flow" viewBox="0 0 460 210" role="img" aria-label="Rows of an Excel mapping sheet, each with a rule type, decide how PostgreSQL columns become a DuckDB star schema">
      <g fill="var(--ink2)" opacity=".16"><rect x="10" y="40" width="150" height="26" rx="6"/><rect x="10" y="72" width="150" height="26" rx="6"/><rect x="10" y="104" width="150" height="26" rx="6"/></g>
      <rect x="10" y="136" width="150" height="26" rx="6" fill="var(--source)" opacity=".28"/>
@@ -248,7 +251,7 @@ footer .links{margin:0;padding:0}
      <text class="sub" x="86" y="58">column</text><text class="sub" x="86" y="90">value</text><text class="sub" x="86" y="122">generated</text><text class="sub" x="86" y="154">complex</text>
      <path d="M172 53C230 53 236 96 292 96M172 85C232 85 238 102 292 102M172 117C232 117 238 110 292 110M172 149C236 149 240 116 292 116" fill="none" stroke="var(--ok)" stroke-width="2"/>
      <g stroke="var(--ok)" stroke-width="2"><path d="M370 106 326 62M370 106l46-44M370 106l-44 46M370 106l46 46"/><g fill="var(--bg)"><circle cx="322" cy="58" r="13"/><circle cx="420" cy="58" r="13"/><circle cx="322" cy="156" r="13"/><circle cx="420" cy="156" r="13"/></g><circle cx="370" cy="106" r="24" fill="var(--ok)"/></g>
-     <text x="10" y="24">Mapping sheet</text><text x="318" y="24">DuckDB star schema</text><text class="sub" x="10" y="192">The sheet, not the code, decides each column</text></svg></div>x="10" y="24">PostgreSQL</text><text x="318" y="24">DuckDB star schema</text><text class="sub" x="10" y="192">Only new rows are loaded</text></svg></div>
+     <text x="10" y="24">Mapping sheet</text><text x="318" y="24">DuckDB star schema</text><text class="sub" x="10" y="192">The sheet, not the code, decides each column</text></svg></div>
    <div><h3>DataBridge</h3>
     <p>Rebuilds a banking-style PostgreSQL database as a DuckDB star schema, with an Excel mapping sheet deciding every target column, so changing the sheet changes the output with no new code. Simple columns use Direct and Fixed rules and complex ones use SQL. The whole sheet is checked before any data moves, and running it twice changes nothing.</p>
     <p class="tools">Python, PostgreSQL, DuckDB, SQL, Excel, Streamlit</p>
