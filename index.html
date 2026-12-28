@@ -380,9 +380,9 @@ const span=()=>hero.offsetHeight-innerHeight;
 // scrolling sets where the card should rest; a click holds it on one side until scrolling reaches that side too
 function goal(p){const g=ease(clamp((p-.12)/.62))*180;if(held!==null&&Math.abs(g-held)<1)held=null;return held??g}
 function frame(now){
- const dt=Math.min(.05,(now-last)/1000||.016);last=now;clock+=dt;
+ const dt=last?Math.min(.25,(now-last)/1000):.016,n=Math.max(1,Math.ceil(dt/.005));last=now;clock+=dt; // small steps, so slow phones flip at the same speed
  const flat=flatQ.matches,p=flat?0:clamp(scrollY/Math.max(1,span())),g=flat?0:goal(p);
- for(let k=0;k<4;k++){speed+=((g-angle)*88-speed*13.5)*dt/4;angle+=speed*dt/4}
+ for(let k=0;k<n;k++){speed+=((g-angle)*88-speed*13.5)*dt/n;angle+=speed*dt/n}
  tx+=(view.mx-tx)*.08;ty+=(view.my-ty)*.08;view.p=p;
  const a=angle*Math.PI/180,turnUp=Math.abs(Math.sin(a)),b=Math.cos(a)<0;
  card.style.transform=`translateZ(${(turnUp*70).toFixed(1)}px) rotateX(${(turnUp*5).toFixed(2)}deg) rotateY(${angle.toFixed(2)}deg)`;
