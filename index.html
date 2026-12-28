@@ -148,12 +148,14 @@ section.block{padding-top:clamp(6rem,14vw,10rem)}
 .learn .pills li{border-style:dashed;border-color:color-mix(in srgb,var(--source) 60%,transparent);background:none}
 .more{margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 .more h3{font-size:1.25rem}.more p{margin-top:.7rem}.more .panel{padding:clamp(1.4rem,3.4vw,2.4rem)}
+.now{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}.now .panel{padding:clamp(1.4rem,3.4vw,2.4rem);border-style:dashed}.now h3{font-size:1.25rem}.now p{margin-top:.7rem}
+.also{margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}.also h3{font-size:1.05rem}
 
 footer{padding:clamp(6rem,14vw,10rem) 0 2rem}
 footer .panel{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
 footer .links{margin:0;padding:0}
 @media (max-width:52rem){
- .story,.project,.project+.project,.more{grid-template-columns:minmax(0,1fr)}
+ .story,.project,.project+.project,.more,.now{grid-template-columns:minmax(0,1fr)}
  .project+.project .art{order:2}
  .skills>div{grid-template-columns:1fr}.skills h3{padding:0}
  .time{padding-left:1.6rem}.time li.panel::before{left:calc(-1.6rem - 1px)}
@@ -191,7 +193,7 @@ footer .links{margin:0;padding:0}
 <header class="bar glass">
  <a href="#top">Ajay Felix</a>
  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
- <nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+ <nav id="nav" aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#learning">Learning</a><a href="#contact">Contact</a></nav>
  <button class="toggle" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
 </header>
 <main id="top">
@@ -269,12 +271,21 @@ footer .links{margin:0;padding:0}
    <div><h3>ETL and migration</h3><ul class="pills"><li>DuckDB</li><li>Parquet</li><li>JDBC</li><li>Streamlit</li></ul></div>
    <div><h3>Databases</h3><ul class="pills"><li>Oracle</li><li>SQL Server</li><li>DB2 on AS/400</li><li>SQLite</li></ul></div>
    <div><h3>Working knowledge</h3><ul class="pills"><li>Hadoop</li><li>Spark</li></ul></div>
-   <div class="learn"><h3>Learning now</h3><ul class="pills"><li>Databricks</li><li>PySpark</li><li>Snowflake</li><li>Apache Airflow</li><li>Apache Iceberg</li></ul></div>
   </div>
   <div class="more">
    <div class="glass panel"><h3>Certifications</h3><p>Databricks Fundamentals Accreditation</p><p>ISTQB Certified Tester, Foundation Level v4.0</p></div>
    <div class="glass panel"><h3>Education</h3><p>MCA, SRM Institute of Science and Technology (final result due 2027)</p><p>BSc Mathematics, Loyola College, Chennai</p></div>
   </div>
+ </section>
+
+ <section class="block" id="learning">
+  <h2>Learning now</h2>
+  <div class="now">
+   <div class="glass panel"><h3>Databricks</h3><p>Accredited in Databricks Fundamentals, and now learning to build data pipelines on it with PySpark.</p></div>
+   <div class="glass panel"><h3>Apache Airflow</h3><p>Learning to schedule and monitor data pipelines as workflows.</p></div>
+   <div class="glass panel"><h3>Hadoop</h3><p>Going deeper after hands-on Hadoop and Spark work on a banking project.</p></div>
+  </div>
+  <div class="glass panel also learn"><h3>Also on my list</h3><ul class="pills"><li>PySpark</li><li>Snowflake</li><li>Apache Iceberg</li></ul></div>
  </section>
  </div>
 </main>
